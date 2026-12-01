@@ -2,7 +2,7 @@
 title: Google Ads with Cookie Compliance
 description: Place the Google Ads tag below the Cookie Compliance snippet so the banner can hold the loader and conversion files until the visitor chooses, in regions whose rule requires consent first.
 kind: guide
-last_verified: 2026-11-25
+last_verified: 2026-12-01
 ---
 
 # Google Ads with Cookie Compliance
@@ -34,7 +34,7 @@ Firing Ads through Google Tag Manager instead? Put the banner above the GTM cont
 
 ## What the order controls
 
-The banner recognises the `googletagmanager.com` loader (default category **2 Content Personalisation**) and the `googleadservices.com/pagead/conversion` files (`conversion.js`, `conversion_async`; default category **4 Ad Personalisation**). With Google Consent Mode off, in regions whose rule requires consent first, the Tag Manager / Google tag loaders wait until the visitor allows their category; with it on, those loaders load before the choice with denied Consent Mode defaults. The conversion files always wait until their category is allowed where the region requires consent first. They start after Allow. A script placed above the banner snippet runs straight away.
+The banner recognises the `googletagmanager.com` loader (default category **2 Content Personalisation**) and the `googleadservices.com/pagead/conversion` files (`conversion.js`, `conversion_async`) and the `googlesyndication.com/pagead/managed` file (the conversion and managed files default to category **4 Ad Personalisation**). With Google Consent Mode off, in regions whose rule requires consent first, the Tag Manager / Google tag loaders wait until the visitor allows their category; with it on, those loaders load before the choice with denied Consent Mode defaults. The conversion and managed files always wait until their category is allowed where the region requires consent first. They start after Allow. A script placed above the banner snippet runs straight away.
 
 ## Confirm the result
 

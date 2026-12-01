@@ -26,7 +26,7 @@
       "description": "Place the Google Ads tag below the Cookie Compliance snippet so the banner can hold the loader and conversion files until the visitor chooses, in regions whose rule requires consent first.",
       "url": "https://manual.hu-manity.co/cookbooks/google-ads/",
       "inLanguage": "en",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-01",
       "publisher": {
         "@type": "Organization",
         "@id": "https://manual.hu-manity.co/#organization",
@@ -146,7 +146,7 @@
   </details>
   <main id="content" class="doc">
 <h1 id="google-ads-with-cookie-compliance">Google Ads with Cookie Compliance</h1>
-<p class="page-meta">Cookbook · guide <span aria-hidden="true">·</span> Last verified <time datetime="2026-11-25">25 November 2026</time> <span aria-hidden="true">·</span> <a href="/cookbooks/google-ads.md">View raw markdown (for agents)</a></p>
+<p class="page-meta">Cookbook · guide <span aria-hidden="true">·</span> Last verified <time datetime="2026-12-01">1 December 2026</time> <span aria-hidden="true">·</span> <a href="/cookbooks/google-ads.md">View raw markdown (for agents)</a></p>
 <p><strong>In short:</strong> keep the Cookie Compliance snippet as the first script in <code>&lt;head&gt;</code>, then paste the Google Ads tag below it. The banner holds the recognised Google loader and conversion files until the visitor allows their categories, in regions whose rule requires consent first.</p>
 <h2 id="you-need">You need <a class="anchor" href="#you-need" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -167,7 +167,7 @@
 </code></pre></div>
 <p>Firing Ads through Google Tag Manager instead? Put the banner above the GTM container and gate tags with consent triggers — see <a href="/cookbooks/gtm/">gtm</a> and the <a href="https://cookie-compliance.co/guides/google-tag-manager-cookie-consent/">GTM cookie consent guide</a>.</p>
 <h2 id="what-the-order-controls">What the order controls <a class="anchor" href="#what-the-order-controls" aria-label="Link to this section">#</a></h2>
-<p>The banner recognises the <code>googletagmanager.com</code> loader (default category <strong>2 Content Personalisation</strong>) and the <code>googleadservices.com/pagead/conversion</code> files (<code>conversion.js</code>, <code>conversion_async</code>; default category <strong>4 Ad Personalisation</strong>). With Google Consent Mode off, in regions whose rule requires consent first, the Tag Manager / Google tag loaders wait until the visitor allows their category; with it on, those loaders load before the choice with denied Consent Mode defaults. The conversion files always wait until their category is allowed where the region requires consent first. They start after Allow. A script placed above the banner snippet runs straight away.</p>
+<p>The banner recognises the <code>googletagmanager.com</code> loader (default category <strong>2 Content Personalisation</strong>) and the <code>googleadservices.com/pagead/conversion</code> files (<code>conversion.js</code>, <code>conversion_async</code>) and the <code>googlesyndication.com/pagead/managed</code> file (the conversion and managed files default to category <strong>4 Ad Personalisation</strong>). With Google Consent Mode off, in regions whose rule requires consent first, the Tag Manager / Google tag loaders wait until the visitor allows their category; with it on, those loaders load before the choice with denied Consent Mode defaults. The conversion and managed files always wait until their category is allowed where the region requires consent first. They start after Allow. A script placed above the banner snippet runs straight away.</p>
 <h2 id="confirm-the-result">Confirm the result <a class="anchor" href="#confirm-the-result" aria-label="Link to this section">#</a></h2>
 <p>View the page source: the banner snippet comes first in <code>&lt;head&gt;</code>, the Ads tag after it. Before choosing, in a region whose rule requires consent first, <code>_gcl_au</code> (and the other <code>_gcl_*</code> cookies Google lists) are absent; the held script shows <code>type=&quot;javascript/blocked&quot;</code> in the Elements panel. After Allow, <code>_gcl_au</code> appears. Browser checks: <a href="/cookbooks/plain-html/#confirm-the-result">plain-html</a>; full procedure: <a href="/skills/verify-install/">verify-install</a>.</p>
 <h2 id="gotchas">Gotchas <a class="anchor" href="#gotchas" aria-label="Link to this section">#</a></h2>

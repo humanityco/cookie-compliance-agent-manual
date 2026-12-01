@@ -2,7 +2,7 @@
 title: Tags and pixels with Cookie Compliance
 description: How Cookie Compliance holds GA4, Google Ads, Meta Pixel, Hotjar, Microsoft Clarity, LinkedIn Insight Tag, TikTok Pixel and Matomo until the visitor chooses, and how to add each tag below the banner snippet.
 kind: guide
-last_verified: 2026-11-25
+last_verified: 2026-12-01
 ---
 
 # Tags and pixels with Cookie Compliance
@@ -22,7 +22,7 @@ Both banner engines recognise the tags below by the address of the script file. 
 | Tracker | Recognised by the built-in list | Default category | How to add it |
 |---|---|---|---|
 | [GA4 (gtag)](ga4.md) | Yes: the `googletagmanager.com` loader, `gtag/js` or `gtm.js` | 2 | Paste Google's snippet below the banner snippet, unchanged. |
-| [Google Ads](google-ads.md) | Yes: the same `googletagmanager.com` loader, and the `googleadservices.com/pagead/conversion` files (`conversion.js`, `conversion_async`) | 2 for the loader, 4 for the conversion files | Paste the Ads tag below the banner snippet, unchanged. |
+| [Google Ads](google-ads.md) | Yes: the same `googletagmanager.com` loader, and the `googleadservices.com/pagead/conversion` files (`conversion.js`, `conversion_async`) and `googlesyndication.com/pagead/managed` | 2 for the loader, 4 for the conversion and managed files | Paste the Ads tag below the banner snippet, unchanged. |
 | [Meta Pixel](meta-pixel.md) | Yes: `connect.facebook.net` (`fbevents.js`) | 4 | Paste the Pixel code below the banner snippet. The whole inline block is held, because it names that address. |
 | [Hotjar](hotjar.md) | Yes: `static.hotjar.com` and `script.hotjar.com` | 3 | Paste the Hotjar snippet below the banner snippet. The whole inline block is held, because it names that address. |
 | [Microsoft Clarity](microsoft-clarity.md) | Yes: `clarity.ms/tag/` and `/clarity.js` | 4 | Paste the Clarity snippet below the banner snippet. The whole inline block is held, because it names that address. |
@@ -34,7 +34,7 @@ A tracker file with a different name (for example `piwik.js`, or a Matomo Tag Ma
 
 ### Marking a script yourself
 
-To choose the category of any script, inline or external, add `class="hu-block"` and `data-hu-category` with the category number:
+To choose the category of any script, inline or external, add `class="hu-block"` and `data-hu-category` with the category number (1 to 4) or its name:
 
 ```html
 <script class="hu-block" data-hu-category="3">
@@ -42,7 +42,7 @@ To choose the category of any script, inline or external, add `class="hu-block"`
 </script>
 ```
 
-`data-hu-category` on its own is enough to mark a script; `hu-block` on its own marks it as category 2. A script marked `data-hu-category="1"` is essential and runs straight away.
+`data-hu-category` on its own is enough to mark a script; `hu-block` on its own marks it as category 2. A script marked `data-hu-category="1"` is essential and runs straight away. `data-hu-category` takes a number or a name, on both banner engines: `1` or `essential` (Basic Operations), `2` or `functional` (Content Personalisation), `3` or `analytics` (Site Optimisation), `4` or `marketing` (Ad Personalisation). Names are not case-sensitive. Use only these numbers and names. Not yet browser-verified: the name form on a live page.
 
 ## Where it goes
 
@@ -74,10 +74,10 @@ Test from a region your strictest rule covers (for example the EU), or confirm r
 
 ## Gotchas
 
-- **A tracker that is not on the list.** Add your own pattern in Autoblocking, or mark the script with `data-hu-category` as above. Either way the banner then holds it like the tags in the table, in regions whose rule requires consent first.
+- **A tracker that is not on the list.** Add your own pattern in Autoblocking, or mark the script with `data-hu-category` as above. In Autoblocking, **Add Provider** creates your own provider with its own URL patterns and a category, on Free and Professional plans. Some built-in providers have a fixed category. A provider in category 2, 3 or 4 is then held like the tags in the table, in regions whose rule requires consent first; category 1 runs straight away (see below). Not yet browser-verified: Add Provider and the category choice on a Free plan.
 - **Tags added by a tag manager.** Gate them with consent triggers in the tag manager (both engines). On the New engine, recognised tags that Google Tag Manager fires are also held where the region requires consent first.
 - **Google, Meta or Microsoft Consent Mode on.** With Google Consent Mode on, Tag Manager (`gtm.js`) and the Google tag (`gtag/js`) load before the visitor's choice on both engines, with Consent Mode defaults denying `ad_storage`, `analytics_storage`, `ad_user_data` and `ad_personalization` where the region requires consent first. On the New engine this applies when Cookie Compliance's snippet comes first in the page head, the standard GTM snippet or `gtag/js` file and the default dataLayer are used, and **Block trackers added by other scripts** is on; otherwise the loaders stay held until their category is accepted, where the region requires consent first. With Meta or Microsoft Consent Mode on, Classic loads `connect.facebook.net` and the UET loader (and Clarity, when its option is on) straight away with a denied signal; the New engine keeps them held until their category is accepted, where the region requires consent first. Judge the result by the cookies, as in [verify-install](https://manual.hu-manity.co/skills/verify-install/SKILL.md).
-- **Essential is your choice.** Marking a tag `data-hu-category="1"` lets it run before consent. Mark only tags your site needs to work, and decide each one on purpose.
+- **Essential is your choice.** Marking a tag `data-hu-category="1"` (or `"essential"`) lets it run before consent. The same holds in Autoblocking: a provider set to 1 Basic Operations is not held, and the dashboard shows a warning when you choose that category. Mark only tags your site needs to work, and decide each one on purpose.
 - **Held scripts may still download.** The file can download while it is held; it does not run until the visitor chooses.
 
 ## More help

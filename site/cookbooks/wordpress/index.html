@@ -26,7 +26,7 @@
       "description": "Install the Cookie Compliance for WordPress plugin and connect it with your App ID and App Secret Key; the plugin places the banner early in the head for you, on WooCommerce shops too.",
       "url": "https://manual.hu-manity.co/cookbooks/wordpress/",
       "inLanguage": "en",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-01",
       "publisher": {
         "@type": "Organization",
         "@id": "https://manual.hu-manity.co/#organization",
@@ -147,7 +147,7 @@
   </details>
   <main id="content" class="doc">
 <h1 id="add-a-cookie-consent-banner-to-wordpress">Add a cookie consent banner to WordPress</h1>
-<p class="page-meta">Cookbook · platform <span aria-hidden="true">·</span> Last verified <time datetime="2026-11-25">25 November 2026</time> <span aria-hidden="true">·</span> <a href="/cookbooks/wordpress.md">View raw markdown (for agents)</a></p>
+<p class="page-meta">Cookbook · platform <span aria-hidden="true">·</span> Last verified <time datetime="2026-12-01">1 December 2026</time> <span aria-hidden="true">·</span> <a href="/cookbooks/wordpress.md">View raw markdown (for agents)</a></p>
 <p><strong>In short:</strong> install the <strong>Cookie Compliance for WordPress</strong> plugin and connect it with your App ID and App Secret Key (plugin 3.1.12 and older label it <strong>App Key</strong>). The plugin adds the banner script to every page for you, so no snippet needs pasting into the theme.</p>
 <h2 id="you-need">You need <a class="anchor" href="#you-need" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -163,7 +163,7 @@
 <li>Keep your analytics plugins and tags (Site Kit, MonsterInsights and similar). The banner holds recognised trackers until the visitor chooses, in regions whose rule requires consent first.</li>
 <li>Keep a single consent banner. Remove any hand-rolled cookie popup or other CMP in the theme, so visitors see one clear choice.</li>
 </ol>
-<p><strong>Banner engine:</strong> a new app starts on v2, whether it is created in the dashboard, through MCP, or from the plugin (3.1.13 or later: signup, or a sign-in that creates an app for this site). Connecting an app that already exists keeps that app&#39;s engine, and an app switched back to v1 stays on v1. The plugin picks the CDN path from the app&#39;s engine on each settings pull, so you do not paste a script URL. When the engine changes, the plugin shows a notice offering to purge the page cache; you can also run <strong>Pull latest settings</strong>. On a v2 site, the plugin&#39;s new admin interface also lets you choose a Standard or Compact banner.</p>
+<p><strong>Banner engine:</strong> a new app starts on v2, whether it is created in the dashboard, through MCP, or from the plugin (3.1.13 or later: signup, or a sign-in that creates an app for this site). Connecting an app that already exists keeps that app&#39;s engine, and an app switched back to v1 stays on v1. The plugin picks the CDN path from the app&#39;s engine on each settings pull, so you do not paste a script URL. When the engine changes, the plugin shows a notice offering to purge the page cache; you can also run <strong>Pull latest settings</strong>. On a v2 site, the plugin&#39;s new admin interface also lets you choose a Standard or Compact banner. On plugin 3.1.22 or later, on a connected Professional site with the New engine, the new interface&#39;s <strong>Your banner</strong> panel shows the country settings from the dashboard (Managed, or Manual with Opt-in, Opt-out or No banner per country). On plugin 3.1.22 or later, on a connected site, saving in the plugin keeps the laws and privacy policy address set in the dashboard; the new interface fills in the privacy policy address only while Sync with WordPress Privacy Page is on.</p>
 <p>If the Manual Integration snippet is currently pasted into <code>header.php</code>, a custom HTML widget or an &quot;Insert Headers and Footers&quot; plugin, remove that paste and let the plugin place the banner. The dashboard Manual Integration snippet is for non-WordPress sites; on WordPress the plugin adds the config pull, Script blocking engine control and WP Consent API interop.</p>
 <h2 id="woocommerce-shops">WooCommerce shops <a class="anchor" href="#woocommerce-shops" aria-label="Link to this section">#</a></h2>
 <p>A WooCommerce shop follows the same steps: install the plugin, connect it, publish. WooCommerce prints jQuery and its own scripts in the page <code>&lt;head&gt;</code>, and the plugin prints the banner at the very start of <code>wp_head</code> (priority 0), ahead of them, so the shop needs nothing extra. Your analytics plugin and the WooCommerce tracking tags stay as they are, and the banner holds the recognised ones until the visitor chooses, in regions whose rule requires consent first.</p>

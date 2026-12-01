@@ -26,7 +26,7 @@
       "description": "How Cookie Compliance holds GA4, Google Ads, Meta Pixel, Hotjar, Microsoft Clarity, LinkedIn Insight Tag, TikTok Pixel and Matomo until the visitor chooses, and how to add each tag below the banner…",
       "url": "https://manual.hu-manity.co/cookbooks/trackers/",
       "inLanguage": "en",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-01",
       "publisher": {
         "@type": "Organization",
         "@id": "https://manual.hu-manity.co/#organization",
@@ -147,7 +147,7 @@
   </details>
   <main id="content" class="doc">
 <h1 id="tags-and-pixels-with-cookie-compliance">Tags and pixels with Cookie Compliance</h1>
-<p class="page-meta">Cookbook · guide <span aria-hidden="true">·</span> Last verified <time datetime="2026-11-25">25 November 2026</time> <span aria-hidden="true">·</span> <a href="/cookbooks/trackers.md">View raw markdown (for agents)</a></p>
+<p class="page-meta">Cookbook · guide <span aria-hidden="true">·</span> Last verified <time datetime="2026-12-01">1 December 2026</time> <span aria-hidden="true">·</span> <a href="/cookbooks/trackers.md">View raw markdown (for agents)</a></p>
 <p><strong>In short:</strong> add each tag below the Cookie Compliance snippet in the same <code>&lt;head&gt;</code>, exactly as its vendor gives it to you. Tags the banner recognises wait for the visitor&#39;s choice, in regions whose rule requires consent first. For a tag it does not recognise, add your own pattern in Autoblocking, or mark the script.</p>
 <h2 id="you-need">You need <a class="anchor" href="#you-need" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -175,8 +175,8 @@
 </tr>
 <tr>
 <td><a href="/cookbooks/google-ads/">Google Ads</a></td>
-<td>Yes: the same <code>googletagmanager.com</code> loader, and the <code>googleadservices.com/pagead/conversion</code> files (<code>conversion.js</code>, <code>conversion_async</code>)</td>
-<td>2 for the loader, 4 for the conversion files</td>
+<td>Yes: the same <code>googletagmanager.com</code> loader, and the <code>googleadservices.com/pagead/conversion</code> files (<code>conversion.js</code>, <code>conversion_async</code>) and <code>googlesyndication.com/pagead/managed</code></td>
+<td>2 for the loader, 4 for the conversion and managed files</td>
 <td>Paste the Ads tag below the banner snippet, unchanged.</td>
 </tr>
 <tr>
@@ -219,12 +219,12 @@
 </div>
 <p>A tracker file with a different name (for example <code>piwik.js</code>, or a Matomo Tag Manager container) is yours to name: add its address as your own pattern in Autoblocking, or mark the script, as in the next section.</p>
 <h3 id="marking-a-script-yourself">Marking a script yourself <a class="anchor" href="#marking-a-script-yourself" aria-label="Link to this section">#</a></h3>
-<p>To choose the category of any script, inline or external, add <code>class=&quot;hu-block&quot;</code> and <code>data-hu-category</code> with the category number:</p>
+<p>To choose the category of any script, inline or external, add <code>class=&quot;hu-block&quot;</code> and <code>data-hu-category</code> with the category number (1 to 4) or its name:</p>
 <div class="code"><pre tabindex="0"><code class="language-html">&lt;script class=&quot;hu-block&quot; data-hu-category=&quot;3&quot;&gt;
   /* the tag's own inline code */
 &lt;/script&gt;
 </code></pre></div>
-<p><code>data-hu-category</code> on its own is enough to mark a script; <code>hu-block</code> on its own marks it as category 2. A script marked <code>data-hu-category=&quot;1&quot;</code> is essential and runs straight away.</p>
+<p><code>data-hu-category</code> on its own is enough to mark a script; <code>hu-block</code> on its own marks it as category 2. A script marked <code>data-hu-category=&quot;1&quot;</code> is essential and runs straight away. <code>data-hu-category</code> takes a number or a name, on both banner engines: <code>1</code> or <code>essential</code> (Basic Operations), <code>2</code> or <code>functional</code> (Content Personalisation), <code>3</code> or <code>analytics</code> (Site Optimisation), <code>4</code> or <code>marketing</code> (Ad Personalisation). Names are not case-sensitive. Use only these numbers and names. Not yet browser-verified: the name form on a live page.</p>
 <h2 id="where-it-goes">Where it goes <a class="anchor" href="#where-it-goes" aria-label="Link to this section">#</a></h2>
 <ol>
 <li><p>Keep the Cookie Compliance snippet as the first script in <code>&lt;head&gt;</code>.</p>
@@ -250,10 +250,10 @@
 <p>Test from a region your strictest rule covers (for example the EU), or confirm region rules are off. The browser checks are in <a href="/cookbooks/plain-html/#confirm-the-result">plain-html</a>, and the full procedure is <a href="/skills/verify-install/">verify-install</a>.</p>
 <h2 id="gotchas">Gotchas <a class="anchor" href="#gotchas" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>A tracker that is not on the list.</strong> Add your own pattern in Autoblocking, or mark the script with <code>data-hu-category</code> as above. Either way the banner then holds it like the tags in the table, in regions whose rule requires consent first.</li>
+<li><strong>A tracker that is not on the list.</strong> Add your own pattern in Autoblocking, or mark the script with <code>data-hu-category</code> as above. In Autoblocking, <strong>Add Provider</strong> creates your own provider with its own URL patterns and a category, on Free and Professional plans. Some built-in providers have a fixed category. A provider in category 2, 3 or 4 is then held like the tags in the table, in regions whose rule requires consent first; category 1 runs straight away (see below). Not yet browser-verified: Add Provider and the category choice on a Free plan.</li>
 <li><strong>Tags added by a tag manager.</strong> Gate them with consent triggers in the tag manager (both engines). On the New engine, recognised tags that Google Tag Manager fires are also held where the region requires consent first.</li>
 <li><strong>Google, Meta or Microsoft Consent Mode on.</strong> With Google Consent Mode on, Tag Manager (<code>gtm.js</code>) and the Google tag (<code>gtag/js</code>) load before the visitor&#39;s choice on both engines, with Consent Mode defaults denying <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code> and <code>ad_personalization</code> where the region requires consent first. On the New engine this applies when Cookie Compliance&#39;s snippet comes first in the page head, the standard GTM snippet or <code>gtag/js</code> file and the default dataLayer are used, and <strong>Block trackers added by other scripts</strong> is on; otherwise the loaders stay held until their category is accepted, where the region requires consent first. With Meta or Microsoft Consent Mode on, Classic loads <code>connect.facebook.net</code> and the UET loader (and Clarity, when its option is on) straight away with a denied signal; the New engine keeps them held until their category is accepted, where the region requires consent first. Judge the result by the cookies, as in <a href="/skills/verify-install/">verify-install</a>.</li>
-<li><strong>Essential is your choice.</strong> Marking a tag <code>data-hu-category=&quot;1&quot;</code> lets it run before consent. Mark only tags your site needs to work, and decide each one on purpose.</li>
+<li><strong>Essential is your choice.</strong> Marking a tag <code>data-hu-category=&quot;1&quot;</code> (or <code>&quot;essential&quot;</code>) lets it run before consent. The same holds in Autoblocking: a provider set to 1 Basic Operations is not held, and the dashboard shows a warning when you choose that category. Mark only tags your site needs to work, and decide each one on purpose.</li>
 <li><strong>Held scripts may still download.</strong> The file can download while it is held; it does not run until the visitor chooses.</li>
 </ul>
 <h2 id="more-help">More help <a class="anchor" href="#more-help" aria-label="Link to this section">#</a></h2>

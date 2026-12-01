@@ -2,7 +2,7 @@
 title: Add a cookie consent banner to WordPress
 description: Install the Cookie Compliance for WordPress plugin and connect it with your App ID and App Secret Key; the plugin places the banner early in the head for you, on WooCommerce shops too.
 kind: platform
-last_verified: 2026-11-25
+last_verified: 2026-12-01
 ---
 
 # Add a cookie consent banner to WordPress
@@ -23,7 +23,7 @@ last_verified: 2026-11-25
 4. Keep your analytics plugins and tags (Site Kit, MonsterInsights and similar). The banner holds recognised trackers until the visitor chooses, in regions whose rule requires consent first.
 5. Keep a single consent banner. Remove any hand-rolled cookie popup or other CMP in the theme, so visitors see one clear choice.
 
-**Banner engine:** a new app starts on v2, whether it is created in the dashboard, through MCP, or from the plugin (3.1.13 or later: signup, or a sign-in that creates an app for this site). Connecting an app that already exists keeps that app's engine, and an app switched back to v1 stays on v1. The plugin picks the CDN path from the app's engine on each settings pull, so you do not paste a script URL. When the engine changes, the plugin shows a notice offering to purge the page cache; you can also run **Pull latest settings**. On a v2 site, the plugin's new admin interface also lets you choose a Standard or Compact banner.
+**Banner engine:** a new app starts on v2, whether it is created in the dashboard, through MCP, or from the plugin (3.1.13 or later: signup, or a sign-in that creates an app for this site). Connecting an app that already exists keeps that app's engine, and an app switched back to v1 stays on v1. The plugin picks the CDN path from the app's engine on each settings pull, so you do not paste a script URL. When the engine changes, the plugin shows a notice offering to purge the page cache; you can also run **Pull latest settings**. On a v2 site, the plugin's new admin interface also lets you choose a Standard or Compact banner. On plugin 3.1.22 or later, on a connected Professional site with the New engine, the new interface's **Your banner** panel shows the country settings from the dashboard (Managed, or Manual with Opt-in, Opt-out or No banner per country). On plugin 3.1.22 or later, on a connected site, saving in the plugin keeps the laws and privacy policy address set in the dashboard; the new interface fills in the privacy policy address only while Sync with WordPress Privacy Page is on.
 
 If the Manual Integration snippet is currently pasted into `header.php`, a custom HTML widget or an "Insert Headers and Footers" plugin, remove that paste and let the plugin place the banner. The dashboard Manual Integration snippet is for non-WordPress sites; on WordPress the plugin adds the config pull, Script blocking engine control and WP Consent API interop.
 
