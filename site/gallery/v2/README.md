@@ -260,7 +260,7 @@ Settings that apply to only one engine, or behave differently on New, are tagged
 
 A `design` block set on your own page is overwritten by your app's published configuration a moment after the banner loads. To use one of these designs on a live v2 banner:
 
-- **Dashboard:** set the same values in your app's banner design settings, and the Banner style, then click **Save** on Configuration, then **Publish** in the review window.
+- **Dashboard:** open your app's Configuration → Design page, click **Import design**, paste the whole example (`config` and `design`), and click **Apply**. Import changes only your draft: check the preview, then click **Save**, then **Publish** in the review window. On a v1 app the design applies and Banner style is skipped, with a note. A setting locked on the page is left as it is, and the result names it. **Copy design as JSON** on the same page gives a site's current design in the same form.
 - **MCP server:** call `account.previewDesignChange` with your AppID and both objects from the example, `design` and `config` (which carries `bannerStyle`), show the before/after to the site owner, then call `account.updateDesign` with the same objects and the returned `previewToken`.
 
 Never add a `design` block to the install snippet.

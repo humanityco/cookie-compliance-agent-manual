@@ -194,7 +194,7 @@ A white card floating at the top with a bright blue button, for clean product si
 
 A `design` block set on your own page is overwritten by your app's published configuration a moment after the banner loads. To use one of these designs on a live banner:
 
-- **Dashboard:** set the same values in your app's banner design settings, then publish.
+- **Dashboard:** open your app's Configuration → Design page, click **Import design**, paste the design's JSON block, and click **Apply**. Import changes only your draft: check the preview, then click **Save**, then **Publish** in the review window. A setting locked on the page is left as it is, and the result names it. **Copy design as JSON** on the same page gives a site's current design in the same form.
 - **MCP server:** call `account.previewDesignChange` with your AppID and the `design` object, show the before/after to the site owner, then call `account.updateDesign` with the same object and the returned `previewToken`.
 
 Never add a `design` block to the install snippet. To derive a design from your own site's colours instead, follow [`skills/match-site-design/SKILL.md`](../skills/match-site-design/SKILL.md).

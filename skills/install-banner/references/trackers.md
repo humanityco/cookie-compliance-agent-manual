@@ -42,7 +42,7 @@ To choose the category of any script, inline or external, add `class="hu-block"`
 </script>
 ```
 
-`data-hu-category` on its own is enough to mark a script; `hu-block` on its own marks it as category 2. A script marked `data-hu-category="1"` is essential and runs straight away. `data-hu-category` takes a number or a name, on both banner engines: `1` or `essential` (Basic Operations), `2` or `functional` (Content Personalisation), `3` or `analytics` (Site Optimisation), `4` or `marketing` (Ad Personalisation). Names are not case-sensitive. Use only these numbers and names. Not yet browser-verified: the name form on a live page.
+`data-hu-category` on its own is enough to mark a script; `hu-block` on its own marks it as category 2. A script marked `data-hu-category="1"` is essential and runs straight away. `data-hu-category` takes a number or a name, on both banner engines: `1` or `essential` (Basic Operations), `2` or `functional` (Content Personalisation), `3` or `analytics` (Site Optimisation), `4` or `marketing` (Ad Personalisation). Names are not case-sensitive. Use only these numbers and names; any other value is treated as category 2. Not yet browser-verified: the name form on a live page.
 
 ## Where it goes
 

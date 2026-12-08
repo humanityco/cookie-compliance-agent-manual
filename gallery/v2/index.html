@@ -411,7 +411,7 @@
     <h2>Apply a design to your live banner</h2>
     <p>A <code>design</code> block set on your own page is overwritten by your app's published configuration a moment after the banner loads. To use one of these designs on a live v2 banner:</p>
     <ul>
-      <li><strong>Dashboard:</strong> set the same values in your app's banner design settings, and the Banner style, then click <strong>Save</strong> on Configuration, then <strong>Publish</strong> in the review window.</li>
+      <li><strong>Dashboard:</strong> open your app's Configuration → Design page, click <strong>Import design</strong>, paste the whole example (<code>config</code> and <code>design</code>), and click <strong>Apply</strong>. Import changes only your draft: check the preview, then click <strong>Save</strong>, then <strong>Publish</strong> in the review window. On a v1 app the design applies and Banner style is skipped, with a note. A setting locked on the page is left as it is, and the result names it. <strong>Copy design as JSON</strong> on the same page gives a site's current design in the same form.</li>
       <li><strong>MCP server:</strong> call <code>account.previewDesignChange</code> with your AppID and both objects from the example, <code>design</code> and <code>config</code> (which carries <code>bannerStyle</code>), show the before/after to the site owner, then call <code>account.updateDesign</code> with the same objects and the returned <code>previewToken</code>.</li>
     </ul>
     <p>Never add a <code>design</code> block to the install snippet.</p>
