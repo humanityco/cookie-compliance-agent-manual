@@ -104,6 +104,7 @@ The status check is `https://designer-api.hu-manity.co/api/designer/user-design-
 | Status check returns 400 "App is not published yet" | Same. | Same. |
 | Status check returns 400 "App does not exist" or "App was deleted" | The AppID in the snippet is wrong, or the app is gone. | Copy the snippet for the current app from **Integrations → Manual Integration**. |
 | The script path does not match the status check's `WidgetVersion` (`"v2"` needs `/v2/hu-banner.min.js`) | The snippet was copied before publishing, or before an engine switch. | Pasted snippet: copy it again from **Integrations → Manual Integration** after publishing (with MCP: call `install.getSnippet` again). WordPress plugin: the plugin installs the banner itself, so use the plugin fix in step 0 of [verify-install](https://manual.hu-manity.co/skills/verify-install/SKILL.md) rather than this snippet. |
+| No banner, and the console shows `[hu-manity] Banner not shown: this site is not in the allowed-domains list for this App ID` | The app's **Allowed domains** list does not include this site. | Add the site under **Configuration → Advanced → Allowed domains** and click that list's **Save** (no Publish needed). `www.example.com` and `example.com` are separate entries; `*.example.com` covers subdomains at any depth, not `example.com` itself. |
 | No banner, and the console shows `[hu] status banner-hidden:gpc` | The browser sends Global Privacy Control. | Nothing to fix: this is expected. Re-test in a fresh profile without Global Privacy Control. |
 | No banner in Playwright, Puppeteer or Selenium | The widget stays inactive in automated browsers. | See the first gotcha below. |
 
@@ -112,7 +113,7 @@ The status check is `https://designer-api.hu-manity.co/api/designer/user-design-
 - **Automated browsers.** The widget stays inactive when the browser reports that it is automated (`navigator.webdriver`), or when the user agent looks like a bot, including `HeadlessChrome`. To check with Playwright, Puppeteer or Selenium, hide `navigator.webdriver` and use a normal desktop user agent, and the banner appears.
 - **"Combine" or "minify JS" optimisers** (in hosting panels or caching plugins) can merge or move the snippet. Exclude both tags from them.
 - **Keep a single consent banner.** Remove any other one, such as a hand-made cookie popup or another consent tool, so visitors see one clear choice.
-- **Use your own AppID**, and copy the snippet again after switching banner engine. Consent recorded by the snippet is logged against that app, together with the website's domain it came from (not the individual page address).
+- **Use your own AppID**, and copy the snippet again after switching banner engine. Consent recorded by the snippet is logged against that app, together with the website's domain it came from (not the individual page address). The consent record PDF a visitor downloads from the banner is printed in the banner's language; text with no translation prints in the site's default language.
 
 ## More help
 

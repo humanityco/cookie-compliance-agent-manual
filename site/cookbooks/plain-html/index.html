@@ -299,6 +299,11 @@
 <td>Pasted snippet: copy it again from <strong>Integrations → Manual Integration</strong> after publishing (with MCP: call <code>install.getSnippet</code> again). WordPress plugin: the plugin installs the banner itself, so use the plugin fix in step 0 of <a href="/skills/verify-install/">verify-install</a> rather than this snippet.</td>
 </tr>
 <tr>
+<td>No banner, and the console shows <code>[hu-manity] Banner not shown: this site is not in the allowed-domains list for this App ID</code></td>
+<td>The app&#39;s <strong>Allowed domains</strong> list does not include this site.</td>
+<td>Add the site under <strong>Configuration → Advanced → Allowed domains</strong> and click that list&#39;s <strong>Save</strong> (no Publish needed). <code>www.example.com</code> and <code>example.com</code> are separate entries; <code>*.example.com</code> covers subdomains at any depth, not <code>example.com</code> itself.</td>
+</tr>
+<tr>
 <td>No banner, and the console shows <code>[hu] status banner-hidden:gpc</code></td>
 <td>The browser sends Global Privacy Control.</td>
 <td>Nothing to fix: this is expected. Re-test in a fresh profile without Global Privacy Control.</td>
@@ -315,7 +320,7 @@
 <li><strong>Automated browsers.</strong> The widget stays inactive when the browser reports that it is automated (<code>navigator.webdriver</code>), or when the user agent looks like a bot, including <code>HeadlessChrome</code>. To check with Playwright, Puppeteer or Selenium, hide <code>navigator.webdriver</code> and use a normal desktop user agent, and the banner appears.</li>
 <li><strong>&quot;Combine&quot; or &quot;minify JS&quot; optimisers</strong> (in hosting panels or caching plugins) can merge or move the snippet. Exclude both tags from them.</li>
 <li><strong>Keep a single consent banner.</strong> Remove any other one, such as a hand-made cookie popup or another consent tool, so visitors see one clear choice.</li>
-<li><strong>Use your own AppID</strong>, and copy the snippet again after switching banner engine. Consent recorded by the snippet is logged against that app, together with the website&#39;s domain it came from (not the individual page address).</li>
+<li><strong>Use your own AppID</strong>, and copy the snippet again after switching banner engine. Consent recorded by the snippet is logged against that app, together with the website&#39;s domain it came from (not the individual page address). The consent record PDF a visitor downloads from the banner is printed in the banner&#39;s language; text with no translation prints in the site&#39;s default language.</li>
 </ul>
 <h2 id="more-help">More help <a class="anchor" href="#more-help" aria-label="Link to this section">#</a></h2>
 <ul>

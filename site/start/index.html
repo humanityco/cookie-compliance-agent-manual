@@ -154,7 +154,7 @@
 <li><a id="have-account"></a><strong>Has an account, no app for this site yet:</strong> start at row 2.</li>
 <li><a id="have-app"></a><strong>Already has an app (an AppID) for this site:</strong> start at row 3.</li>
 </ul>
-<p><strong>Status check</strong> (public, no sign-in): open <code>https://designer-api.hu-manity.co/api/designer/user-design-live/?AppID=YOUR_APP_ID</code>. HTTP 200 means the configuration is live. Any 400 means not live yet: show the person the error text. &quot;App does not exist&quot; or &quot;App was deleted&quot;: the AppID is wrong or the app is gone, so get the current AppID from <strong>Integrations</strong> (or <code>account.listApps</code>) and do not publish. Any other 400 (for example &quot;App is not published yet&quot;): publish.</p>
+<p><strong>Status check</strong> (public, no sign-in): open <code>https://designer-api.hu-manity.co/api/designer/user-design-live/?AppID=YOUR_APP_ID</code>. HTTP 200 means the configuration is live. Any 400 means not live yet, except &quot;Domain not allowed&quot; below: show the person the error text. &quot;App does not exist&quot; or &quot;App was deleted&quot;: the AppID is wrong or the app is gone, so get the current AppID from <strong>Integrations</strong> (or <code>account.listApps</code>) and do not publish. &quot;Domain not allowed&quot;: the app has an <strong>Allowed domains</strong> list and the requesting site is not on it, so add the site under <strong>Configuration → Advanced → Allowed domains</strong>, click that list&#39;s <strong>Save</strong> (no Publish needed) and do not publish. A plain browser tab or curl sends no site and returns 200; the refusal shows when a request carries a site that is not listed. Any other 400 (for example &quot;App is not published yet&quot;): publish.</p>
 <div class="table-wrap" role="region" aria-label="Table" tabindex="0">
 <table>
 <thead>
@@ -180,7 +180,7 @@
 <tr>
 <td>3</td>
 <td>App exists, not published</td>
-<td>Status check returns a 400 other than &quot;App does not exist&quot; or &quot;App was deleted&quot; (those two mean a wrong or gone AppID: get the current one, do not publish).</td>
+<td>Status check returns a 400 other than &quot;App does not exist&quot;, &quot;App was deleted&quot; (those two mean a wrong or gone AppID: get the current one, do not publish) or &quot;Domain not allowed&quot; (the site is missing from Allowed domains: Configuration → Advanced → Allowed domains, then that list&#39;s Save).</td>
 <td>The person clicks <strong>Save</strong> on Configuration in the dashboard, then <strong>Publish</strong> in the review window. Copy the snippet only after that (again, if it was copied before).</td>
 </tr>
 <tr>

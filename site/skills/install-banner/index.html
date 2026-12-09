@@ -219,7 +219,7 @@
 </tr>
 <tr>
 <td><strong>2. Account, no MCP</strong></td>
-<td>Ask for the AppID from the dashboard (<strong>Integrations</strong>), or the <strong>Manual Integration</strong> snippet. Give the exact path once. Then run the status check (start.md) yourself. Any 400: show the person the error text. &quot;App does not exist&quot; or &quot;App was deleted&quot;: the AppID is wrong or the app is gone; ask for the current AppID from <strong>Integrations</strong>, and do not publish. Any other 400 (for example &quot;App is not published yet&quot;): a domain added in the dashboard is published automatically, so tell them exactly: click <strong>Save</strong> on Configuration in the dashboard, then <strong>Publish</strong> in the review window, then copy the snippet from <strong>Integrations → Manual Integration</strong> (again, if they copied it before publishing).</td>
+<td>Ask for the AppID from the dashboard (<strong>Integrations</strong>), or the <strong>Manual Integration</strong> snippet. Give the exact path once. Then run the status check (start.md) yourself. Any 400: show the person the error text. &quot;App does not exist&quot; or &quot;App was deleted&quot;: the AppID is wrong or the app is gone; ask for the current AppID from <strong>Integrations</strong>, and do not publish. &quot;Domain not allowed&quot;: the app has an <strong>Allowed domains</strong> list and this site is not on it; add the site under <strong>Configuration → Advanced → Allowed domains</strong> and click that list&#39;s <strong>Save</strong> (no Publish needed); a plain browser tab or curl sends no site, so it returns 200, and the console message in verify-install shows the refusal on the page itself. Any other 400 (for example &quot;App is not published yet&quot;): a domain added in the dashboard is published automatically, so tell them exactly: click <strong>Save</strong> on Configuration in the dashboard, then <strong>Publish</strong> in the review window, then copy the snippet from <strong>Integrations → Manual Integration</strong> (again, if they copied it before publishing).</td>
 </tr>
 <tr>
 <td><strong>3. No account, MCP connected</strong></td>
@@ -231,7 +231,7 @@
 </tr>
 </tbody></table>
 </div>
-<p><strong>Localhost:</strong> <code>account.createApp</code> does not accept localhost. Ask the person to add the localhost site in the dashboard, then continue as route 2. An AppID that starts with <code>localhost-</code> is normal.</p>
+<p><strong>Localhost:</strong> <code>account.createApp</code> does not accept localhost. Ask the person to add the localhost site in the dashboard, then continue as route 2. An AppID that starts with <code>localhost-</code> is normal. If the app has an <strong>Allowed domains</strong> list (Configuration → Advanced): the app&#39;s own Domain URL is always allowed, and any other host or port needs an entry, such as <code>localhost:3000</code> (your port), <code>staging.example.com</code>, or <code>*.example.com</code> for its subdomains (not <code>example.com</code> itself).</p>
 <p>Without the MCP server you cannot restyle the banner or set regions: tell the person to do those in the dashboard. The region choice is theirs; report it as &quot;owner-managed, not set by me&quot;.</p>
 <h2 id="2-get-the-live-snippet">2. Get the live snippet <a class="anchor" href="#2-get-the-live-snippet" aria-label="Link to this section">#</a></h2>
 <p><strong>Prefer live HTML. Do not reconstruct it from memory.</strong></p>
