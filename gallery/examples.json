@@ -208,11 +208,74 @@
     }
   },
   {
+    "id": "default-left-card",
+    "engine": "v2",
+    "title": "New app default",
+    "caption": "Standard style as a white card floating at the bottom left, with the solid button style in teal and two choices: the look a new app starts with.",
+    "alt": "v2 consent banner in the standard style as a white card floating at the bottom left of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button with white text, all with slightly rounded corners.",
+    "site": {
+      "background": "#ffffff",
+      "text": "#111827",
+      "accent": "#0f766e"
+    },
+    "config": {
+      "bannerStyle": "standard"
+    },
+    "design": {
+      "position": "left",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "primaryColor": "#0f766e",
+      "btnTextColor": "#ffffff",
+      "bannerColor": "#ffffff",
+      "borderColor": "#5e6a74",
+      "textColor": "#1f2937",
+      "headingColor": "#111827",
+      "btnBorderRadius": "8px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "buttonStyle": "solid"
+    },
+    "choices": 2
+  },
+  {
+    "id": "default-left-phone",
+    "engine": "v2",
+    "title": "New app default on a phone",
+    "caption": "The new app default on a phone, with two choices: the heading moves into the top row, and both level buttons and Customize fit side by side in one row.",
+    "alt": "v2 consent banner in the standard style on a phone-sized screen, as a white card floating at the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button side by side in one row.",
+    "viewport": "phone",
+    "site": {
+      "background": "#ffffff",
+      "text": "#111827",
+      "accent": "#0f766e"
+    },
+    "config": {
+      "bannerStyle": "standard"
+    },
+    "design": {
+      "position": "left",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "primaryColor": "#0f766e",
+      "btnTextColor": "#ffffff",
+      "bannerColor": "#ffffff",
+      "borderColor": "#5e6a74",
+      "textColor": "#1f2937",
+      "headingColor": "#111827",
+      "btnBorderRadius": "8px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "buttonStyle": "solid"
+    },
+    "choices": 2
+  },
+  {
     "id": "compact-bottom-bar",
     "engine": "v2",
     "title": "Compact bottom bar",
-    "caption": "Compact style as a single-row white bar across the bottom, with navy links, for sites that want the banner to take as little height as possible.",
-    "alt": "v2 consent banner in the compact style as a single-row white bar across the bottom of a white page: the heading on the left, then the message with a navy Privacy policy link, then Private and Personalized buttons with grey borders and a Customize button, with download and close icons at the far right.",
+    "caption": "Compact style as a single-row white bar across the bottom, for sites that want the banner to take as little height as possible.",
+    "alt": "v2 consent banner in the compact style as a single-row white bar across the bottom of a white page: the heading on the left, then the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
@@ -240,8 +303,8 @@
     "id": "compact-top-bar-dark",
     "engine": "v2",
     "title": "Compact top bar, dark",
-    "caption": "Compact style as a single-row dark bar across the top, with mint links, for dark-themed sites.",
-    "alt": "v2 consent banner in the compact style as a single-row near-black bar across the top of a dark page: a white heading on the left, then the white message with a mint Privacy policy link, then Private and Personalized buttons with grey borders and a Customize button, with download and close icons at the far right.",
+    "caption": "Compact style as a single-row dark bar across the top, with white text, for dark-themed sites.",
+    "alt": "v2 consent banner in the compact style as a single-row near-black bar across the top of a dark page: a white heading on the left, then the white message with an underlined white Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right.",
     "site": {
       "background": "#0f1117",
       "text": "#e5e7eb",
@@ -269,8 +332,8 @@
     "id": "compact-floating-card",
     "engine": "v2",
     "title": "Compact floating card",
-    "caption": "Compact style as a wide pale-violet card floating at the bottom, with pill-shaped buttons and violet links.",
-    "alt": "v2 consent banner in the compact style as a wide pale violet card floating at the bottom of a pale violet page: the heading in the top row beside download and close icons, the message with a violet Privacy policy link below it, then pill-shaped Private and Personalized buttons and a pill-shaped Customize button.",
+    "caption": "Compact style as a wide pale-violet card floating at the bottom, with pill-shaped buttons.",
+    "alt": "v2 consent banner in the compact style as a wide pale violet card floating at the bottom of a pale violet page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link below it, then pill-shaped Private, Personalized and Customize buttons in a row at the left.",
     "site": {
       "background": "#f5f3ff",
       "text": "#1f2937",
@@ -298,8 +361,8 @@
     "id": "standard-bottom-card",
     "engine": "v2",
     "title": "Standard bottom card",
-    "caption": "Standard style as a wide white card floating at the bottom, with all three levels and teal links.",
-    "alt": "v2 consent banner in the standard style as a wide white card floating at the bottom of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with a teal Privacy policy link, then Private, Balanced and Personalized buttons and a Customize button in one centred row.",
+    "caption": "Standard style as a wide white card floating at the bottom, with all three levels.",
+    "alt": "v2 consent banner in the standard style as a wide white card floating at the bottom of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then grey-bordered Private, Balanced, Personalized and Customize buttons in one centred row.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
@@ -327,8 +390,8 @@
     "id": "standard-center",
     "engine": "v2",
     "title": "Standard centered",
-    "caption": "Standard style as a cream panel centred on the page, with pill-shaped buttons and burnt-orange links, for warm, editorial sites.",
-    "alt": "v2 consent banner in the standard style as a cream panel centred over a cream page: the site domain at top left with download and close icons at top right, a centred heading and message with a burnt orange Privacy policy link, then pill-shaped Private, Balanced and Personalized buttons and a pill-shaped Customize button.",
+    "caption": "Standard style as a cream panel centred on the page, with pill-shaped buttons, for warm, editorial sites.",
+    "alt": "v2 consent banner in the standard style as a cream panel centred over a cream page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pill-shaped Private, Balanced, Personalized and Customize buttons in one centred row.",
     "site": {
       "background": "#fdf6ec",
       "text": "#292524",
@@ -356,8 +419,8 @@
     "id": "standard-right-panel",
     "engine": "v2",
     "title": "Standard right panel",
-    "caption": "Standard style as a full-height dark panel down the right side, with square-cornered buttons and rose links.",
-    "alt": "v2 consent banner in the standard style as a near-black panel running the full height of the right side of a dark page: the site domain and the download and close icons at the top, a centred white heading and message with a rose Privacy policy link, then square-cornered Private, Balanced and Personalized buttons, with the Customize button on its own row below them.",
+    "caption": "Standard style as a full-height dark panel down the right side, with square-cornered buttons.",
+    "alt": "v2 consent banner in the standard style as a near-black panel running the full height of the right side of a dark page: the site domain and the download and close icons at the top, a centred white heading and message with an underlined white Privacy policy link, then square-cornered Private, Balanced and Personalized buttons, with a square-cornered Customize button on its own row below them.",
     "site": {
       "background": "#18181b",
       "text": "#e4e4e7",
@@ -382,11 +445,75 @@
     }
   },
   {
+    "id": "raised-right-card",
+    "engine": "v2",
+    "title": "Raised right card",
+    "caption": "Standard style as a white card floating at the bottom right, with the raised button style in indigo, all three levels and the system font.",
+    "alt": "v2 consent banner in the standard style as a white card floating at the bottom right of a pale grey page, in a sans-serif system font: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then white Private, Balanced and Personalized buttons with soft shadows, and a raised indigo Customize button with white text centred on its own row below them.",
+    "site": {
+      "background": "#f8fafc",
+      "text": "#1f2937",
+      "accent": "#4338ca"
+    },
+    "config": {
+      "bannerStyle": "standard"
+    },
+    "design": {
+      "position": "right",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "primaryColor": "#4338ca",
+      "btnTextColor": "#ffffff",
+      "bannerColor": "#ffffff",
+      "borderColor": "#5e6a74",
+      "textColor": "#1f2937",
+      "headingColor": "#111827",
+      "btnBorderRadius": "12px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "buttonStyle": "raised",
+      "fontFamily": "system"
+    },
+    "choices": 3
+  },
+  {
+    "id": "solid-left-dark",
+    "engine": "v2",
+    "title": "Solid left card, dark",
+    "caption": "Standard style as a dark card floating at the bottom left, with the solid button style in mint, two choices and a sans-serif font, for dark-themed sites.",
+    "alt": "v2 consent banner in the standard style as a near-black card floating at the bottom left of a dark page, in a sans-serif font: the site domain at top left with download and close icons at top right, a centred white heading and message with an underlined white Privacy policy link, then pale mint Private and Personalized buttons and a solid mint Customize button with black text.",
+    "site": {
+      "background": "#0f1117",
+      "text": "#e5e7eb",
+      "accent": "#20c19e"
+    },
+    "config": {
+      "bannerStyle": "standard"
+    },
+    "design": {
+      "position": "left",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "primaryColor": "#20c19e",
+      "btnTextColor": "#000000",
+      "bannerColor": "#111827",
+      "borderColor": "#9ca3af",
+      "textColor": "#f9fafb",
+      "headingColor": "#ffffff",
+      "btnBorderRadius": "8px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "buttonStyle": "solid",
+      "fontFamily": "sans-serif"
+    },
+    "choices": 2
+  },
+  {
     "id": "compact-phone",
     "engine": "v2",
     "title": "Compact on a phone",
     "caption": "Compact style on a phone: two level buttons and a Customize button side by side in one row.",
-    "alt": "v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with a blue Privacy policy link, then Private, Personalized and a lighter-bordered Customize button side by side in one row.",
+    "alt": "v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons side by side in one row.",
     "viewport": "phone",
     "site": {
       "background": "#ffffff",
@@ -415,8 +542,8 @@
     "id": "standard-phone",
     "engine": "v2",
     "title": "Standard on a phone",
-    "caption": "Standard style on a phone: the three levels and Customize stacked as full-width buttons.",
-    "alt": "v2 consent banner in the standard style on a phone-sized screen, as an off-white card floating at the bottom of an off-white page: the site domain with download and close icons at the top, a centred heading and message with a near-black Privacy policy link, then full-width Private, Balanced and Personalized buttons stacked in a column, with a full-width Customize button last.",
+    "caption": "Standard style on a phone: the heading moves into the top row, and the three levels and Customize share one row that wraps.",
+    "alt": "v2 consent banner in the standard style on a phone-sized screen, as an off-white card floating at the bottom of an off-white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Balanced and Personalized buttons in one row, with the Customize button wrapping onto a second row.",
     "viewport": "phone",
     "site": {
       "background": "#fafafa",

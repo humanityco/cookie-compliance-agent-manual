@@ -2,7 +2,7 @@
 
 # v2 banner design gallery
 
-Eight example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1.
+Twelve example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1.
 
 These designs are for the v2 banner. For the v1 banner, see the [v1 banner design gallery](../README.md).
 
@@ -12,20 +12,80 @@ v2 is the new banner engine. Apps created in the dashboard, through the MCP serv
 
 The v2 first layer offers the consent levels as buttons, Private, Personalized and (when the app offers three choices) Balanced, with Customize last. There is no Accept or Save button: choosing a level is the choice, and nothing is selected until the visitor picks one. Customize opens the categories.
 
+A new app starts with the look in the first example below: a white card floating at the bottom left, the solid button style in teal (a filled Customize button and lightly tinted level buttons) with 8px corners, and two choices, Private and Personalized (Customize still lists every category). Every value can be changed in the dashboard.
+
 ## Standard and compact
 
 v2 has two styles, set with `config.bannerStyle` (a config key, not a design key):
 
-- **Standard** (the default): the site's domain in the top row, the heading and message below it, then the level buttons, then Customize. Balanced shows only when the app offers three choices (its number-of-choices setting); with two, standard shows Private and Personalized. On screens 480px wide or less the level buttons and Customize stack into one full-width column.
+- **Standard** (the default): the site's domain in the top row, the heading and message below it, then the level buttons, then Customize. Balanced shows only when the app offers three choices (its number-of-choices setting); with two, standard shows Private and Personalized. On screens 480px wide or less the heading moves into the top row in place of the domain, and the level buttons and Customize share one row that wraps when it runs out of room.
 - **Compact:** the first layer offers Private and Personalized only (Customize still lists every category), and the heading moves into the top row in place of the domain. At `position` top or bottom with `displayType` fixed, on screens 1200px wide or more, the whole banner is a single-row bar. On screens 480px wide or less, Customize stays a button in the same row as the level buttons.
 
-The examples use the default behaviour settings. On a live banner, the number of choices, the close button and which links show depend on the app's settings and the visitor's region.
+The examples show three choices unless the caption says two, and otherwise use the default behaviour settings. On a live banner, the number of choices, the close button and which links show depend on the app's settings and the visitor's region.
+
+## New app default
+
+![v2 consent banner in the standard style as a white card floating at the bottom left of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button with white text, all with slightly rounded corners.](img/default-left-card.png)
+
+Standard style as a white card floating at the bottom left, with the solid button style in teal and two choices: the look a new app starts with.
+
+```json
+{
+  "config": {
+    "bannerStyle": "standard"
+  },
+  "design": {
+    "position": "left",
+    "displayType": "floating",
+    "bannerOpacity": 1,
+    "primaryColor": "#0f766e",
+    "btnTextColor": "#ffffff",
+    "bannerColor": "#ffffff",
+    "borderColor": "#5e6a74",
+    "textColor": "#1f2937",
+    "headingColor": "#111827",
+    "btnBorderRadius": "8px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "buttonStyle": "solid"
+  }
+}
+```
+
+## New app default on a phone
+
+![v2 consent banner in the standard style on a phone-sized screen, as a white card floating at the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button side by side in one row.](img/default-left-phone.png)
+
+The new app default on a phone, with two choices: the heading moves into the top row, and both level buttons and Customize fit side by side in one row.
+
+```json
+{
+  "config": {
+    "bannerStyle": "standard"
+  },
+  "design": {
+    "position": "left",
+    "displayType": "floating",
+    "bannerOpacity": 1,
+    "primaryColor": "#0f766e",
+    "btnTextColor": "#ffffff",
+    "bannerColor": "#ffffff",
+    "borderColor": "#5e6a74",
+    "textColor": "#1f2937",
+    "headingColor": "#111827",
+    "btnBorderRadius": "8px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "buttonStyle": "solid"
+  }
+}
+```
 
 ## Compact bottom bar
 
-![v2 consent banner in the compact style as a single-row white bar across the bottom of a white page: the heading on the left, then the message with a navy Privacy policy link, then Private and Personalized buttons with grey borders and a Customize button, with download and close icons at the far right.](img/compact-bottom-bar.png)
+![v2 consent banner in the compact style as a single-row white bar across the bottom of a white page: the heading on the left, then the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right.](img/compact-bottom-bar.png)
 
-Compact style as a single-row white bar across the bottom, with navy links, for sites that want the banner to take as little height as possible.
+Compact style as a single-row white bar across the bottom, for sites that want the banner to take as little height as possible.
 
 ```json
 {
@@ -51,9 +111,9 @@ Compact style as a single-row white bar across the bottom, with navy links, for 
 
 ## Compact top bar, dark
 
-![v2 consent banner in the compact style as a single-row near-black bar across the top of a dark page: a white heading on the left, then the white message with a mint Privacy policy link, then Private and Personalized buttons with grey borders and a Customize button, with download and close icons at the far right.](img/compact-top-bar-dark.png)
+![v2 consent banner in the compact style as a single-row near-black bar across the top of a dark page: a white heading on the left, then the white message with an underlined white Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right.](img/compact-top-bar-dark.png)
 
-Compact style as a single-row dark bar across the top, with mint links, for dark-themed sites.
+Compact style as a single-row dark bar across the top, with white text, for dark-themed sites.
 
 ```json
 {
@@ -79,9 +139,9 @@ Compact style as a single-row dark bar across the top, with mint links, for dark
 
 ## Compact floating card
 
-![v2 consent banner in the compact style as a wide pale violet card floating at the bottom of a pale violet page: the heading in the top row beside download and close icons, the message with a violet Privacy policy link below it, then pill-shaped Private and Personalized buttons and a pill-shaped Customize button.](img/compact-floating-card.png)
+![v2 consent banner in the compact style as a wide pale violet card floating at the bottom of a pale violet page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link below it, then pill-shaped Private, Personalized and Customize buttons in a row at the left.](img/compact-floating-card.png)
 
-Compact style as a wide pale-violet card floating at the bottom, with pill-shaped buttons and violet links.
+Compact style as a wide pale-violet card floating at the bottom, with pill-shaped buttons.
 
 ```json
 {
@@ -107,9 +167,9 @@ Compact style as a wide pale-violet card floating at the bottom, with pill-shape
 
 ## Standard bottom card
 
-![v2 consent banner in the standard style as a wide white card floating at the bottom of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with a teal Privacy policy link, then Private, Balanced and Personalized buttons and a Customize button in one centred row.](img/standard-bottom-card.png)
+![v2 consent banner in the standard style as a wide white card floating at the bottom of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then grey-bordered Private, Balanced, Personalized and Customize buttons in one centred row.](img/standard-bottom-card.png)
 
-Standard style as a wide white card floating at the bottom, with all three levels and teal links.
+Standard style as a wide white card floating at the bottom, with all three levels.
 
 ```json
 {
@@ -135,9 +195,9 @@ Standard style as a wide white card floating at the bottom, with all three level
 
 ## Standard centered
 
-![v2 consent banner in the standard style as a cream panel centred over a cream page: the site domain at top left with download and close icons at top right, a centred heading and message with a burnt orange Privacy policy link, then pill-shaped Private, Balanced and Personalized buttons and a pill-shaped Customize button.](img/standard-center.png)
+![v2 consent banner in the standard style as a cream panel centred over a cream page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pill-shaped Private, Balanced, Personalized and Customize buttons in one centred row.](img/standard-center.png)
 
-Standard style as a cream panel centred on the page, with pill-shaped buttons and burnt-orange links, for warm, editorial sites.
+Standard style as a cream panel centred on the page, with pill-shaped buttons, for warm, editorial sites.
 
 ```json
 {
@@ -163,9 +223,9 @@ Standard style as a cream panel centred on the page, with pill-shaped buttons an
 
 ## Standard right panel
 
-![v2 consent banner in the standard style as a near-black panel running the full height of the right side of a dark page: the site domain and the download and close icons at the top, a centred white heading and message with a rose Privacy policy link, then square-cornered Private, Balanced and Personalized buttons, with the Customize button on its own row below them.](img/standard-right-panel.png)
+![v2 consent banner in the standard style as a near-black panel running the full height of the right side of a dark page: the site domain and the download and close icons at the top, a centred white heading and message with an underlined white Privacy policy link, then square-cornered Private, Balanced and Personalized buttons, with a square-cornered Customize button on its own row below them.](img/standard-right-panel.png)
 
-Standard style as a full-height dark panel down the right side, with square-cornered buttons and rose links.
+Standard style as a full-height dark panel down the right side, with square-cornered buttons.
 
 ```json
 {
@@ -189,9 +249,69 @@ Standard style as a full-height dark panel down the right side, with square-corn
 }
 ```
 
+## Raised right card
+
+![v2 consent banner in the standard style as a white card floating at the bottom right of a pale grey page, in a sans-serif system font: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then white Private, Balanced and Personalized buttons with soft shadows, and a raised indigo Customize button with white text centred on its own row below them.](img/raised-right-card.png)
+
+Standard style as a white card floating at the bottom right, with the raised button style in indigo, all three levels and the system font.
+
+```json
+{
+  "config": {
+    "bannerStyle": "standard"
+  },
+  "design": {
+    "position": "right",
+    "displayType": "floating",
+    "bannerOpacity": 1,
+    "primaryColor": "#4338ca",
+    "btnTextColor": "#ffffff",
+    "bannerColor": "#ffffff",
+    "borderColor": "#5e6a74",
+    "textColor": "#1f2937",
+    "headingColor": "#111827",
+    "btnBorderRadius": "12px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "buttonStyle": "raised",
+    "fontFamily": "system"
+  }
+}
+```
+
+## Solid left card, dark
+
+![v2 consent banner in the standard style as a near-black card floating at the bottom left of a dark page, in a sans-serif font: the site domain at top left with download and close icons at top right, a centred white heading and message with an underlined white Privacy policy link, then pale mint Private and Personalized buttons and a solid mint Customize button with black text.](img/solid-left-dark.png)
+
+Standard style as a dark card floating at the bottom left, with the solid button style in mint, two choices and a sans-serif font, for dark-themed sites.
+
+```json
+{
+  "config": {
+    "bannerStyle": "standard"
+  },
+  "design": {
+    "position": "left",
+    "displayType": "floating",
+    "bannerOpacity": 1,
+    "primaryColor": "#20c19e",
+    "btnTextColor": "#000000",
+    "bannerColor": "#111827",
+    "borderColor": "#9ca3af",
+    "textColor": "#f9fafb",
+    "headingColor": "#ffffff",
+    "btnBorderRadius": "8px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "buttonStyle": "solid",
+    "fontFamily": "sans-serif"
+  }
+}
+```
+
 ## Compact on a phone
 
-![v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with a blue Privacy policy link, then Private, Personalized and a lighter-bordered Customize button side by side in one row.](img/compact-phone.png)
+![v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons side by side in one row.](img/compact-phone.png)
 
 Compact style on a phone: two level buttons and a Customize button side by side in one row.
 
@@ -219,9 +339,9 @@ Compact style on a phone: two level buttons and a Customize button side by side 
 
 ## Standard on a phone
 
-![v2 consent banner in the standard style on a phone-sized screen, as an off-white card floating at the bottom of an off-white page: the site domain with download and close icons at the top, a centred heading and message with a near-black Privacy policy link, then full-width Private, Balanced and Personalized buttons stacked in a column, with a full-width Customize button last.](img/standard-phone.png)
+![v2 consent banner in the standard style on a phone-sized screen, as an off-white card floating at the bottom of an off-white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Balanced and Personalized buttons in one row, with the Customize button wrapping onto a second row.](img/standard-phone.png)
 
-Standard style on a phone: the three levels and Customize stacked as full-width buttons.
+Standard style on a phone: the heading moves into the top row, and the three levels and Customize share one row that wraps.
 
 ```json
 {
@@ -271,10 +391,10 @@ The MCP preview tools show the v1 banner only, and `demo.suggestDesign` checks c
 
 If you derive your own v2 colours, check these pairs at 4.5:1 with `bannerOpacity` at 1:
 
-- `textColor` on `bannerColor`: the message and the Customize label.
+- `textColor` on `bannerColor`: the message, the links, and the Customize label in the outline button style.
 - `headingColor` on `bannerColor`: the heading and the level button labels.
-- `primaryColor` on `bannerColor`: the links.
+- `primaryColor` on `bannerColor`: the outline on a focused level button, and the switched-on toggles in Customize.
 - `textColor` at 0.7 opacity over `bannerColor`: the site's domain (standard only).
 - `textColor` at 0.85 opacity over `bannerColor`: the note shown to a visitor who sends Global Privacy Control.
-- `btnTextColor` on `primaryColor`: a chosen level button.
+- `btnTextColor` on `primaryColor`: a chosen level button, and Customize when `buttonStyle` is solid or raised.
 - `borderColor` on `bannerColor`, at 3:1: the level button borders.

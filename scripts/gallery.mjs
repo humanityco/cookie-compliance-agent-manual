@@ -41,7 +41,7 @@ const ALLOWED = new Set([
   'textSize', 'headingSize', 'animationSpeed', 'position', 'displayType', 'marginSize',
   'revokePosition', 'revokeMarginX', 'revokeMarginY', 'animation', 'showDuration',
   'textColor', 'headingColor', 'primaryColor', 'borderColor', 'bannerOpacity',
-  'bannerColor', 'btnTextColor', 'btnBorderRadius',
+  'bannerColor', 'btnTextColor', 'btnBorderRadius', 'buttonStyle', 'fontFamily',
 ]);
 // Every example sets these, so each screenshot shows a complete, intended look
 // rather than a mix of the example and the widget defaults.
@@ -53,9 +53,14 @@ const ENUMS = {
   displayType: ['floating', 'fixed'],
   animation: ['fade', 'slide'], // as the MCP design schema accepts
   revokePosition: ['bottom-left', 'bottom-right'],
+  buttonStyle: ['outline', 'solid', 'raised'], // v2 only
+  fontFamily: ['site', 'sans-serif', 'serif', 'system'],
 };
 // v2 only: the one config key an example may set. It is a config key, not a design key.
 const BANNER_STYLES = ['standard', 'compact'];
+// v2 only, render-only: how many levels the first layer offers (sent as config.consentChoices).
+// Not in the copyable JSON, because Import design takes only bannerStyle from config.
+const CHOICES = [2, 3];
 // Screenshot sizes. Desktop is the default; "phone" shows the narrow-screen layout.
 const VIEWPORTS = {
   desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 },
@@ -114,10 +119,16 @@ function contrastPairs(ex) {
     ['headingColor', d.headingColor, 'bannerColor (heading)', d.bannerColor, 4.5], // the notice heading
     ['headingColor', d.headingColor, 'bannerColor (unselected level label)', d.bannerColor, 4.5], // level pills are transparent
     ['textColor', d.textColor, 'bannerColor (Customize)', d.bannerColor, 4.5], // Customize is a transparent button
-    ['primaryColor', d.primaryColor, 'bannerColor (links)', d.bannerColor, 4.5], // Privacy policy and Do Not Sell links
+    // Links are textColor now; primaryColor on the panel is the focused level's outline, the
+    // hovered level's border and Customize's switched-on toggles. Non-text, but held at 4.5:1.
+    ['primaryColor', d.primaryColor, 'bannerColor (level focus outline, toggles)', d.bannerColor, 4.5],
     ['btnTextColor', d.btnTextColor, 'primaryColor (selected level label)', d.primaryColor, 4.5], // a chosen pill fills with primaryColor
     ['borderColor', d.borderColor, 'bannerColor (level pill border)', d.bannerColor, 3], // non-text: WCAG 1.4.11 asks 3:1
   ];
+  // buttonStyle solid or raised fills Customize with primaryColor and labels it in btnTextColor.
+  if (['solid', 'raised'].includes(d.buttonStyle)) {
+    pairs.push(['btnTextColor', d.btnTextColor, 'primaryColor (filled Customize)', d.primaryColor, 4.5]);
+  }
   // The Global Privacy Control note, both styles: shown when the visitor sends GPC. Drawn at 0.85 opacity.
   if (HEX.test(d.textColor ?? '') && HEX.test(d.bannerColor ?? '')) {
     pairs.push(['textColor at 0.85 opacity', blend(d.textColor, d.bannerColor, 0.85), 'bannerColor (GPC note)', d.bannerColor, 4.5]);
@@ -159,6 +170,11 @@ function validate({ needImages }) {
         if (k !== 'bannerStyle') errors.push(`${where}: config key "${k}" is not allowed (only bannerStyle)`);
       }
       if (!BANNER_STYLES.includes(c.bannerStyle)) errors.push(`${where}: config.bannerStyle must be one of ${BANNER_STYLES.join('|')}`);
+      if ('choices' in ex && !CHOICES.includes(ex.choices)) errors.push(`${where}: choices must be one of ${CHOICES.join('|')}`);
+      if (ex.choices === 2 && !/two choices/i.test(ex.caption ?? '')) errors.push(`${where}: choices is 2, so the caption must say "two choices"`);
+    } else {
+      if ('choices' in ex) errors.push(`${where}: choices is v2 only`);
+      if ('buttonStyle' in (ex.design ?? {})) errors.push(`${where}: design.buttonStyle is v2 only`);
     }
     const d = ex.design ?? {};
     for (const k of Object.keys(d)) {
@@ -253,14 +269,16 @@ const TEXT = {
         'v2 is the new banner engine. Apps created in the dashboard, through the MCP server, or from the WordPress plugin 3.1.13 or later start on v2. Other apps (created earlier, or by an older plugin version) stay on v1 until the owner switches them, and the switch works both ways.',
         '',
         'The v2 first layer offers the consent levels as buttons, Private, Personalized and (when the app offers three choices) Balanced, with Customize last. There is no Accept or Save button: choosing a level is the choice, and nothing is selected until the visitor picks one. Customize opens the categories.',
+        '',
+        'A new app starts with the look in the first example below: a white card floating at the bottom left, the solid button style in teal (a filled Customize button and lightly tinted level buttons) with 8px corners, and two choices, Private and Personalized (Customize still lists every category). Every value can be changed in the dashboard.',
       ]],
       ['Standard and compact', [
         'v2 has two styles, set with `config.bannerStyle` (a config key, not a design key):',
         '',
-        '- **Standard** (the default): the site\'s domain in the top row, the heading and message below it, then the level buttons, then Customize. Balanced shows only when the app offers three choices (its number-of-choices setting); with two, standard shows Private and Personalized. On screens 480px wide or less the level buttons and Customize stack into one full-width column.',
+        '- **Standard** (the default): the site\'s domain in the top row, the heading and message below it, then the level buttons, then Customize. Balanced shows only when the app offers three choices (its number-of-choices setting); with two, standard shows Private and Personalized. On screens 480px wide or less the heading moves into the top row in place of the domain, and the level buttons and Customize share one row that wraps when it runs out of room.',
         '- **Compact:** the first layer offers Private and Personalized only (Customize still lists every category), and the heading moves into the top row in place of the domain. At `position` top or bottom with `displayType` fixed, on screens 1200px wide or more, the whole banner is a single-row bar. On screens 480px wide or less, Customize stays a button in the same row as the level buttons.',
         '',
-        'The examples use the default behaviour settings. On a live banner, the number of choices, the close button and which links show depend on the app\'s settings and the visitor\'s region.',
+        'The examples show three choices unless the caption says two, and otherwise use the default behaviour settings. On a live banner, the number of choices, the close button and which links show depend on the app\'s settings and the visitor\'s region.',
       ]],
     ],
     after: [
@@ -287,12 +305,12 @@ const TEXT = {
         '',
         'If you derive your own v2 colours, check these pairs at 4.5:1 with `bannerOpacity` at 1:',
         '',
-        '- `textColor` on `bannerColor`: the message and the Customize label.',
+        '- `textColor` on `bannerColor`: the message, the links, and the Customize label in the outline button style.',
         '- `headingColor` on `bannerColor`: the heading and the level button labels.',
-        '- `primaryColor` on `bannerColor`: the links.',
+        '- `primaryColor` on `bannerColor`: the outline on a focused level button, and the switched-on toggles in Customize.',
         '- `textColor` at 0.7 opacity over `bannerColor`: the site\'s domain (standard only).',
         '- `textColor` at 0.85 opacity over `bannerColor`: the note shown to a visitor who sends Global Privacy Control.',
-        '- `btnTextColor` on `primaryColor`: a chosen level button.',
+        '- `btnTextColor` on `primaryColor`: a chosen level button, and Customize when `buttonStyle` is solid or raised.',
         '- `borderColor` on `bannerColor`, at 3:1: the level button borders.',
       ]],
     ],
@@ -534,15 +552,16 @@ function build(check) {
 
 // ---------- render ----------
 
-// v2 renders with no preview mode: it needs an appID and fetches that app's
-// published configuration. The render answers that one request itself, with
-// the example's own design and bannerStyle, and blocks every other request.
+// v2 needs an appID and renders that app's configuration. The render hands the
+// example's own design, bannerStyle and choices to the widget as a preview draft,
+// answers the config request with the same body should the widget make one, and
+// blocks every other request.
 const V2_CONFIG_PATH = '/api/designer/user-design-live';
 const v2Config = (ex) => ({
   status: 200,
   data: {
     DefaultLanguage: 'en',
-    BannerConfigJSON: { ...ex.config }, // public-ok: field name in the public widget's config response
+    BannerConfigJSON: { ...ex.config, consentChoices: ex.choices ?? 3 }, // public-ok: field name in the public widget's config response
     UserDesignJSON: { ...ex.design }, // public-ok: field name in the public widget's config response
     // The widget's built-in English copy, plus a placeholder privacy policy so the link pair is on screen.
     DefaultUserTextJSON: { privacyPolicyUrl: 'https://example.com/privacy' },
@@ -558,8 +577,9 @@ function mockPage(ex) {
   const ctaText = contrast('#000000', accent) >= contrast('#ffffff', accent) ? '#000000' : '#ffffff';
   const huOptions = ex.engine === 'v1'
     ? { currentLanguage: 'en', blocking: true, globalCookie: false, design: ex.design, previewMode: true }
-    // forceShow: always show the banner, and record nothing.
-    : { appID: 'gallery-demo', blocking: true, blockingEngine: true, forceShow: true };
+    // forceShow: always show the banner, and record nothing. previewDraft: render this
+    // config as the dashboard preview does, without the plugin preview's admin label.
+    : { appID: 'gallery-demo', blocking: true, blockingEngine: true, forceShow: true, previewDraft: v2Config(ex).data };
   const para = 'Hand-picked goods for everyday life, shipped from our small workshop. Every item is checked before it leaves, and every order arrives in recycled packaging.';
   return `<!doctype html>
 <html lang="en">
