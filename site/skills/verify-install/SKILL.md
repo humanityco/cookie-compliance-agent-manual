@@ -5,7 +5,7 @@ description: Verify a Cookie Compliance consent banner actually holds trackers u
 
 # Verify the Cookie Compliance banner is actually blocking
 
-A banner that is merely visible has not been verified. Verification means proving trackers do not run before the visitor consents, in a region whose rule requires consent first (GDPR and UK PECR by default. In Managed mode on the New banner, with region detection on (Professional), it also holds in further places from our country research, such as Brazil and Quebec; every other place is opt-out by default. On the New banner with region detection on, a visitor whose location is not known yet is asked first), then proving they do run once the visitor allows them.
+A banner that is merely visible has not been verified. Verification means proving trackers do not run before the visitor consents, in a region whose rule requires consent first (GDPR, UK PECR and, for Brazil, LGPD, by default. On the New banner, with region detection on (Professional), a visitor in Brazil is asked first even if LGPD is switched off, and Opt-out or No banner for Brazil does not let those scripts run; a business based in Brazil is asked first for every visitor. Managed mode also holds in further places from our country research, such as Quebec; every other place is opt-out by default. On the Classic banner, LGPD asks first when that law is selected; a Manual rule already saved is left as saved. On the New banner with region detection on, a visitor whose location is not known yet is asked first), then proving they do run once the visitor allows them.
 
 ## 0. Status check first
 
