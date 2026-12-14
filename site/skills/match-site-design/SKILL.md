@@ -141,6 +141,78 @@ For the design-key variables (`--hu-primaryColor` and the rest), not on `:root` 
 
 Prefer the design keys (step 3) when one exists: a colour changed by CSS is not covered by the contrast check, so check it yourself (4.5:1 for text).
 
+#### Follow your site's dark mode
+
+Keep the Design page colours as your site's **default** theme. Use CSS only for the **other** theme (usually dark). Put the colour variables on the part roots — never on `:root` or `html` (the banner writes its values there, and a stylesheet rule loses). `--hu-bannerColor` is the final panel colour; write `rgba()` yourself if you want transparency.
+
+**OS preference** (`prefers-color-scheme`):
+
+```css
+@media (prefers-color-scheme: dark) {
+  #hu, #hu-revoke, #hu-passive, .hu-iframe-overlay {
+    --hu-bannerColor: #0b0e14;
+    --hu-textColor: #ffffff;
+    --hu-headingColor: #ffffff;
+    --hu-primaryColor: #f0c010;
+    --hu-btnColor: #f0c010;           /* reopen icon; Classic Save and blocked-content buttons */
+    --hu-btnTextColor: #000000;
+    --hu-borderColor: #6b7280;        /* New: outlines and the off switch */
+    --hu-selectedTextColor: #000000;  /* New, Button Text Automatic */
+    --hu-disabledColor: #767676;      /* Classic: level pills and the off switch */
+    --hu-secondaryColor: #767676;     /* Classic: the selected level */
+  }
+  /* A thin edge so the panel stands out on a dark page */
+  body #hu .hu-panel,
+  body #hu-passive #hu-passive-inner {
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 2px 24px rgba(0, 0, 0, .4);
+  }
+  /* The privacy link on a blocked video or map: same colour as its text */
+  body .hu-iframe-overlay a { color: inherit; }
+}
+```
+
+**Site theme toggle** — use your site's own attribute or class in place of `data-theme`:
+
+```css
+html[data-theme="dark"] #hu,
+html[data-theme="dark"] #hu-revoke,
+html[data-theme="dark"] #hu-passive,
+html[data-theme="dark"] .hu-iframe-overlay {
+  --hu-bannerColor: #0b0e14;
+  --hu-textColor: #ffffff;
+  --hu-headingColor: #ffffff;
+  --hu-primaryColor: #f0c010;
+  --hu-btnColor: #f0c010;
+  --hu-btnTextColor: #000000;
+  --hu-borderColor: #6b7280;
+  --hu-selectedTextColor: #000000;
+  --hu-disabledColor: #767676;
+  --hu-secondaryColor: #767676;
+}
+html[data-theme="dark"] body #hu .hu-panel,
+html[data-theme="dark"] body #hu-passive #hu-passive-inner {
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, .4);
+}
+html[data-theme="dark"] body .hu-iframe-overlay a { color: inherit; }
+```
+
+The colours above are an **example**, checked in a browser on both engines: with every line in place, each text and button pair is at least 4.5:1. If you change them, keep text at least 4.5:1 on the dark panel. A colour set by CSS is not covered by the Design page's contrast check.
+
+On the **New** engine:
+
+- With Button style Solid, the light tint on unsaved level choices follows the **saved** Primary Color, not the CSS. With Raised, they stay white. Both keep dark text, so they remain readable.
+- With Button Text Color set to Automatic, keep the `--hu-selectedTextColor` line. Without it, with Button style Solid or Raised, the saved level, Customize and the Accept button on a blocked video or map can show white text on a light brand colour.
+- If you also set `--hu-buttonBackground`, set `--hu-buttonLabelColor` to a colour that reads on it.
+- The New engine draws the thin edge itself for a banner saved dark on the Design page. A banner made dark only by CSS needs the edge lines.
+
+On **Classic**:
+
+- Keep `--hu-btnColor`, `--hu-disabledColor` and `--hu-secondaryColor`. Without them, Save stays the saved colour, and the level pills and the switches keep their light-theme grey.
+- Keep the `.hu-iframe-overlay a` line. On Classic that link otherwise takes your site's own link colour, which can be dark blue on the dark notice.
+- `--hu-selectedTextColor` and the `.hu-panel` line do nothing on Classic and are harmless. The `#hu-passive-inner` edge line works on both engines.
+
 ### 4.5 A font that is not one of the four
 
 **To use your own font, leave `fontFamily` unset (the banner default), then add this line to the site's stylesheet:**
