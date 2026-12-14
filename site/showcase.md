@@ -1,8 +1,8 @@
 # Real sites using the banner
 
-**In short:** six live sites that run the Cookie Compliance banner, each shown as a first-time visitor sees it, on a computer and on a phone. Four are customer sites, shown with their owners' agreement. Two are our own. Use them to see how far the banner can be matched to a site's own look.
+**In short:** four live sites that run the Cookie Compliance banner, each shown as a first-time visitor sees it, on a computer and on a phone. Their owners agreed to be shown here. Use them to see how far the banner can be matched to a site's own look.
 
-Each screenshot shows the public page only. The images were taken in November and December 2026 and the live sites may look different now. This page shows how the banner looks. It makes no claim about any site's legal compliance.
+Each screenshot shows the public page only. The images were taken in November 2026 and the live sites may look different now. This page shows how the banner looks. It makes no claim about any site's legal compliance.
 
 For example designs you can copy, see the [design gallery](gallery/README.md) and the [v2 design gallery](gallery/v2/README.md). To match the banner to your own site, use the [match-site-design](skills/match-site-design/SKILL.md) skill.
 
@@ -45,23 +45,3 @@ Site: [virtusolutions.com](https://virtusolutions.com) · Banner: v1
 ![Virtù Solutions home page on a phone, with the same light consent card.](showcase/img/virtusolutions-com-mobile.webp)
 
 A narrow card on the left edge, so the right side of the page stays clear on a computer. The banner keeps its default colours and still sits well on a dark hero.
-
-## Cookie Compliance
-
-Site: [cookie-compliance.co](https://cookie-compliance.co) · Banner: v2 · Our own product site
-
-![Cookie Compliance home page on a computer. A near-black consent panel sits along the bottom with white text and four outlined pill buttons: Private, Balanced, Personalized and Preferences.](showcase/img/cookie-compliance-co-desktop.webp)
-
-![Cookie Compliance home page on a phone. The same near-black consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-mobile.webp)
-
-A near-black panel with white text on a light page. The strong contrast makes the choices easy to find.
-
-## Hu-manity.co
-
-Site: [hu-manity.co](https://hu-manity.co) · Banner: v2 · Our company site
-
-![Hu-manity.co home page on a computer. A small white consent card sits on the lower left over the hero photo, with Silver, Gold and Platinum level buttons and a Customize button.](showcase/img/hu-manity-co-desktop.webp)
-
-![Hu-manity.co home page on a phone. A white consent card fills the lower part of the screen, with outlined pill buttons for the choices.](showcase/img/hu-manity-co-mobile.webp)
-
-A small white card on the left edge. The level buttons are named Silver, Gold and Platinum, so the banner can use its own wording.
