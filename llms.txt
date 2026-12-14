@@ -70,6 +70,7 @@ Read these for the why. Use the cookbooks above for the exact steps. All guides:
 
 - [gallery](gallery/README.md): example banner designs, each with a screenshot and the exact design JSON to apply.
 - [gallery/v2](gallery/v2/README.md): example designs for the v2 banner (standard and compact styles), with the design and config JSON to apply and how to switch an app to v2.
+- [showcase](showcase.md): four real sites that run the banner (v1 and v2), shown on a computer and a phone, with their owners' agreement.
 
 ## Optional
 

@@ -47,6 +47,10 @@ DOMAIN_ALLOWLIST=(
   "www.sitemaps.org"
   "daringfireball.net"
   "example.com"
+  "oldtownpartyboat.com"   # showcase.md: owner agreed to be shown
+  "buyabeam.com"   # showcase.md: owner agreed to be shown
+  "www.auricmedia.net"   # showcase.md: owner agreed to be shown
+  "virtusolutions.com"   # showcase.md: owner agreed to be shown
   "example.org"
   "example.net"
   "localhost"
