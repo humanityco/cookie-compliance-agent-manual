@@ -6,57 +6,13 @@ Twelve example designs for the v2 Cookie Compliance banner, in both of its style
 
 These designs are for the v2 banner. For the v1 banner, see the [v1 banner design gallery](../README.md). For the banner on live sites, see [Real sites using the banner](../../showcase.md).
 
-## What v2 is
-
-v2 is the new banner engine. Apps created in the dashboard, through the MCP server, or from the WordPress plugin 3.1.13 or later start on v2. Other apps (created earlier, or by an older plugin version) stay on v1 until the owner switches them, and the switch works both ways.
-
-The v2 first layer offers the consent levels as buttons, Private, Personalized and (when the app offers three choices) Balanced, with Customize last. There is no Accept or Save button: choosing a level is the choice, and nothing is selected until the visitor picks one. Customize opens the categories.
-
-A new app starts with the look in the first example below: a white card floating at the bottom left, the solid button style in teal (a filled Customize button and lightly tinted level buttons) with 8px corners, and two choices, Private and Personalized (Customize still lists every category). Every value can be changed in the dashboard.
-
-## Standard and compact
-
-v2 has two styles, set with `config.bannerStyle` (a config key, not a design key):
-
-- **Standard** (the default): the site's domain in the top row, the heading and message below it, then the level buttons, then Customize. Balanced shows only when the app offers three choices (its number-of-choices setting); with two, standard shows Private and Personalized. On screens 480px wide or less the heading moves into the top row in place of the domain, and the level buttons and Customize share one row that wraps when it runs out of room.
-- **Compact:** the first layer offers Private and Personalized only (Customize still lists every category), and the heading moves into the top row in place of the domain. At `position` top or bottom with `displayType` fixed, on screens 1200px wide or more, the whole banner is a single-row bar. On screens 480px wide or less, Customize stays a button in the same row as the level buttons.
-
-The examples show three choices unless the caption says two, and otherwise use the default behaviour settings. On a live banner, the number of choices, the close button and which links show depend on the app's settings and the visitor's region.
+The examples show three choices unless the caption says two, and otherwise use the default behaviour settings. On a live banner, the number of choices, the close button and which links show depend on the app's settings and the visitor's region. What v2 is, and how its two styles differ, is explained [below the designs](#what-v2-is).
 
 ## New app default
 
 ![v2 consent banner in the standard style as a white card floating at the bottom left of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button with white text, all with slightly rounded corners.](img/default-left-card.png)
 
 Standard style as a white card floating at the bottom left, with the solid button style in teal and two choices: the look a new app starts with.
-
-```json
-{
-  "config": {
-    "bannerStyle": "standard"
-  },
-  "design": {
-    "position": "left",
-    "displayType": "floating",
-    "bannerOpacity": 1,
-    "primaryColor": "#0f766e",
-    "btnTextColor": "#ffffff",
-    "bannerColor": "#ffffff",
-    "borderColor": "#5e6a74",
-    "textColor": "#1f2937",
-    "headingColor": "#111827",
-    "btnBorderRadius": "8px",
-    "textSize": "13px",
-    "headingSize": "15px",
-    "buttonStyle": "solid"
-  }
-}
-```
-
-## New app default on a phone
-
-![v2 consent banner in the standard style on a phone-sized screen, as a white card floating at the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button side by side in one row.](img/default-left-phone.png)
-
-The new app default on a phone, with two choices: the heading moves into the top row, and both level buttons and Customize fit side by side in one row.
 
 ```json
 {
@@ -309,6 +265,35 @@ Standard style as a dark card floating at the bottom left, with the solid button
 }
 ```
 
+## New app default on a phone
+
+![v2 consent banner in the standard style on a phone-sized screen, as a white card floating at the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button side by side in one row.](img/default-left-phone.png)
+
+The new app default on a phone, with two choices: the heading moves into the top row, and both level buttons and Customize fit side by side in one row.
+
+```json
+{
+  "config": {
+    "bannerStyle": "standard"
+  },
+  "design": {
+    "position": "left",
+    "displayType": "floating",
+    "bannerOpacity": 1,
+    "primaryColor": "#0f766e",
+    "btnTextColor": "#ffffff",
+    "bannerColor": "#ffffff",
+    "borderColor": "#5e6a74",
+    "textColor": "#1f2937",
+    "headingColor": "#111827",
+    "btnBorderRadius": "8px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "buttonStyle": "solid"
+  }
+}
+```
+
 ## Compact on a phone
 
 ![v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons side by side in one row.](img/compact-phone.png)
@@ -364,6 +349,21 @@ Standard style on a phone: the heading moves into the top row, and the three lev
   }
 }
 ```
+
+## What v2 is
+
+v2 is the new banner engine. Apps created in the dashboard, through the MCP server, or from the WordPress plugin 3.1.13 or later start on v2. Other apps (created earlier, or by an older plugin version) stay on v1 until the owner switches them, and the switch works both ways.
+
+The v2 first layer offers the consent levels as buttons, Private, Personalized and (when the app offers three choices) Balanced, with Customize last. There is no Accept or Save button: choosing a level is the choice, and nothing is selected until the visitor picks one. Customize opens the categories.
+
+A new app starts with the look in the first example above: a white card floating at the bottom left, the solid button style in teal (a filled Customize button and lightly tinted level buttons) with 8px corners, and two choices, Private and Personalized (Customize still lists every category). Every value can be changed in the dashboard.
+
+## Standard and compact
+
+v2 has two styles, set with `config.bannerStyle` (a config key, not a design key):
+
+- **Standard** (the default): the site's domain in the top row, the heading and message below it, then the level buttons, then Customize. Balanced shows only when the app offers three choices (its number-of-choices setting); with two, standard shows Private and Personalized. On screens 480px wide or less the heading moves into the top row in place of the domain, and the level buttons and Customize share one row that wraps when it runs out of room.
+- **Compact:** the first layer offers Private and Personalized only (Customize still lists every category), and the heading moves into the top row in place of the domain. At `position` top or bottom with `displayType` fixed, on screens 1200px wide or more, the whole banner is a single-row bar. On screens 480px wide or less, Customize stays a button in the same row as the level buttons.
 
 ## Switch an app to v2
 
