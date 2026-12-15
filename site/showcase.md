@@ -16,6 +16,26 @@ Site: [auricmedia.net](https://www.auricmedia.net) · Banner: v1
 
 A dark panel with a gold border, gold heading and gold button, in the colours of the site's own theme. It is a full custom palette on a dark page.
 
+## Cookie Compliance
+
+Site: [cookie-compliance.co](https://cookie-compliance.co) · Banner: v2 · Our own product site
+
+This site has a light theme and a dark theme, and the banner follows the visitor's choice. The Design page holds the light look. A few lines of CSS on the site hold the dark look. The guide is [follow your site's dark mode](skills/match-site-design/SKILL.md).
+
+**Light theme**
+
+| Computer | Phone |
+|---|---|
+| ![Cookie Compliance home page in the light theme, on a computer. A white consent panel with dark text sits along the bottom, with three outlined pill buttons: Private, Personalized and Preferences.](showcase/img/cookie-compliance-co-light-desktop.webp) | ![Cookie Compliance home page in the light theme, on a phone. The white consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-light-mobile.webp) |
+
+**Dark theme**
+
+| Computer | Phone |
+|---|---|
+| ![Cookie Compliance home page in the dark theme, on a computer. A near-black consent panel with a thin light edge and white text sits along the bottom, with the same three outlined pill buttons.](showcase/img/cookie-compliance-co-dark-desktop.webp) | ![Cookie Compliance home page in the dark theme, on a phone. The near-black consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-dark-mobile.webp) |
+
+The same banner in both themes, with the same outlined buttons. In the dark theme a thin light edge keeps the panel from blending into the page.
+
 ## Old Town Party Boat
 
 Site: [oldtownpartyboat.com](https://oldtownpartyboat.com) · Banner: v2
@@ -46,32 +66,12 @@ Site: [virtusolutions.com](https://virtusolutions.com) · Banner: v1
 
 A narrow card on the left edge, so the right side of the page stays clear on a computer. The light card is easy to read on a dark hero.
 
-## Cookie Compliance
-
-Site: [cookie-compliance.co](https://cookie-compliance.co) · Banner: v2 · Our own product site
-
-This site has a light theme and a dark theme, and the banner follows the visitor's choice. The Design page holds the light look. A few lines of CSS on the site hold the dark look. The guide is [follow your site's dark mode](skills/match-site-design/SKILL.md).
-
-**Light theme**
-
-| Computer | Phone |
-|---|---|
-| ![Cookie Compliance home page in the light theme, on a computer. A white consent panel with dark text sits along the bottom, with four outlined pill buttons: Private, Balanced, Personalized and Preferences.](showcase/img/cookie-compliance-co-light-desktop.webp) | ![Cookie Compliance home page in the light theme, on a phone. The white consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-light-mobile.webp) |
-
-**Dark theme**
-
-| Computer | Phone |
-|---|---|
-| ![Cookie Compliance home page in the dark theme, on a computer. A near-black consent panel with a thin light edge and white text sits along the bottom, with the same four outlined pill buttons.](showcase/img/cookie-compliance-co-dark-desktop.webp) | ![Cookie Compliance home page in the dark theme, on a phone. The near-black consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-dark-mobile.webp) |
-
-The same banner in both themes, with the same outlined buttons. In the dark theme a thin light edge keeps the panel from blending into the page.
-
 ## Hu-manity.co
 
 Site: [hu-manity.co](https://hu-manity.co) · Banner: v2 · Our company site
 
 | Computer | Phone |
 |---|---|
-| ![Hu-manity.co home page on a computer. A small white consent card sits on the lower left over the hero photo, with Silver, Gold and Platinum level buttons and a Customize button.](showcase/img/hu-manity-co-desktop.webp) | ![Hu-manity.co home page on a phone. A white consent card fills the lower part of the screen, with outlined pill buttons for the choices.](showcase/img/hu-manity-co-mobile.webp) |
+| ![Hu-manity.co home page on a computer. A small white consent card sits on the lower left over the hero photo, with Silver and Platinum level buttons and a Customize button.](showcase/img/hu-manity-co-desktop.webp) | ![Hu-manity.co home page on a phone. A white consent card fills the lower part of the screen, with outlined pill buttons for the choices.](showcase/img/hu-manity-co-mobile.webp) |
 
-A small white card on the left edge. The level buttons are named Silver, Gold and Platinum, so the banner can use its own wording.
+A small white card on the left edge. The two level buttons are named Silver and Platinum, so the banner can use its own wording.
