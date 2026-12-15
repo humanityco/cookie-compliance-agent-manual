@@ -10,7 +10,7 @@ For example designs you can copy, see the [design gallery](gallery/README.md) an
 
 Site: [oldtownpartyboat.com](https://oldtownpartyboat.com) · Banner: v2
 
-![Old Town Party Boat home page on a computer. A white consent card sits along the bottom over the hero video, with dark text and four outlined pill buttons: Private, Balanced, Personalized and Customize.](showcase/img/oldtownpartyboat-com-desktop.webp)
+![Old Town Party Boat home page on a computer. A white consent card sits along the bottom over the hero, with dark text and four outlined pill buttons: Private, Balanced, Personalized and Customize.](showcase/img/oldtownpartyboat-com-desktop.webp)
 
 ![Old Town Party Boat home page on a phone. A white consent card fills the lower part of the screen, with dark text and outlined pill buttons for the choices.](showcase/img/oldtownpartyboat-com-mobile.webp)
 
@@ -44,7 +44,7 @@ Site: [virtusolutions.com](https://virtusolutions.com) · Banner: v1
 
 ![Virtù Solutions home page on a phone, with the same light consent card.](showcase/img/virtusolutions-com-mobile.webp)
 
-A narrow card on the left edge, so the right side of the page stays clear on a computer. The banner keeps its default colours and still sits well on a dark hero.
+A narrow card on the left edge, so the right side of the page stays clear on a computer. The light card is easy to read on a dark hero.
 
 ## Cookie Compliance
 
@@ -60,7 +60,7 @@ This site has a light theme and a dark theme, and the banner follows the visitor
 
 ![Cookie Compliance home page in the dark theme, on a phone. The near-black consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-dark-mobile.webp)
 
-The same banner in both themes, with the same buttons and the same yellow accent. In the dark theme a thin light edge keeps the panel from blending into the page.
+The same banner in both themes, with the same outlined buttons. In the dark theme a thin light edge keeps the panel from blending into the page.
 
 ## Hu-manity.co
 
