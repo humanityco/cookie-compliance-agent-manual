@@ -162,3 +162,14 @@ button.copy:hover { border-color: var(--accent); }
 .doors a:hover { border-color: var(--accent); }
 .doors strong { display: block; color: var(--link); margin-bottom: 0.25rem; }
 .doors span { color: var(--muted); font-size: 0.92rem; }
+
+/* Screenshot tables (Real sites): computer and phone side by side; stacked on narrow screens. */
+.table-wrap table:has(img) { table-layout: fixed; }
+.table-wrap table:has(img) th, .table-wrap table:has(img) td { min-width: 0; }
+.table-wrap table:has(img) th:first-child, .table-wrap table:has(img) td:first-child { width: 68%; }
+.table-wrap table:has(img) td img { display: block; margin: 0 auto; border: 1px solid var(--border); border-radius: 6px; }
+@media (max-width: 640px) {
+  .table-wrap table:has(img) thead { display: none; }
+  .table-wrap table:has(img), .table-wrap table:has(img) tbody, .table-wrap table:has(img) tr, .table-wrap table:has(img) td { display: block; width: auto; }
+  .table-wrap table:has(img) td:first-child { width: auto; }
+}
