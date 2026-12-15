@@ -50,11 +50,17 @@ A narrow card on the left edge, so the right side of the page stays clear on a c
 
 Site: [cookie-compliance.co](https://cookie-compliance.co) · Banner: v2 · Our own product site
 
-![Cookie Compliance home page on a computer. A near-black consent panel sits along the bottom with white text and four outlined pill buttons: Private, Balanced, Personalized and Preferences.](showcase/img/cookie-compliance-co-desktop.webp)
+This site has a light theme and a dark theme, and the banner follows the visitor's choice. The Design page holds the light look. A few lines of CSS on the site hold the dark look. The guide is [follow your site's dark mode](skills/match-site-design/SKILL.md).
 
-![Cookie Compliance home page on a phone. The same near-black consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-mobile.webp)
+![Cookie Compliance home page in the light theme, on a computer. A white consent panel with dark text sits along the bottom, with four outlined pill buttons: Private, Balanced, Personalized and Preferences.](showcase/img/cookie-compliance-co-light-desktop.webp)
 
-A near-black panel with white text on a light page. The strong contrast makes the choices easy to find.
+![Cookie Compliance home page in the dark theme, on a computer. A near-black consent panel with a thin light edge and white text sits along the bottom, with the same four outlined pill buttons.](showcase/img/cookie-compliance-co-dark-desktop.webp)
+
+![Cookie Compliance home page in the light theme, on a phone. The white consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-light-mobile.webp)
+
+![Cookie Compliance home page in the dark theme, on a phone. The near-black consent panel fills the lower part of the screen.](showcase/img/cookie-compliance-co-dark-mobile.webp)
+
+The same banner in both themes, with the same buttons and the same yellow accent. In the dark theme a thin light edge keeps the panel from blending into the page.
 
 ## Hu-manity.co
 
