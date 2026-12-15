@@ -10,9 +10,9 @@ The examples show three choices unless the caption says two, and otherwise use t
 
 ## New app default
 
-![v2 consent banner in the standard style as a white card floating at the bottom left of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button with white text, all with slightly rounded corners.](img/default-left-card.png)
+![v2 consent banner in the standard style as a white card floating at the bottom left of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button with white text, all with slightly rounded corners. The page and the banner both use a system font.](img/default-left-card.png)
 
-Standard style as a white card floating at the bottom left, with the solid button style in teal and two choices: the look a new app starts with.
+Standard style as a white card floating at the bottom left, with the solid button style in teal and two choices: the look a new app starts with. Font: set to the system font, matching the site.
 
 ```json
 {
@@ -32,16 +32,17 @@ Standard style as a white card floating at the bottom left, with the solid butto
     "btnBorderRadius": "8px",
     "textSize": "13px",
     "headingSize": "15px",
-    "buttonStyle": "solid"
+    "buttonStyle": "solid",
+    "fontFamily": "system"
   }
 }
 ```
 
 ## Compact bottom bar
 
-![v2 consent banner in the compact style as a single-row white bar across the bottom of a white page: the heading on the left, then the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right.](img/compact-bottom-bar.png)
+![v2 consent banner in the compact style as a single-row white bar across the bottom of a white page: the heading on the left, then the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right. The page and the banner both use a sans-serif font.](img/compact-bottom-bar.png)
 
-Compact style as a single-row white bar across the bottom, for sites that want the banner to take as little height as possible.
+Compact style as a single-row white bar across the bottom, for sites that want the banner to take as little height as possible. Font: set to the sans-serif font, matching the site.
 
 ```json
 {
@@ -60,16 +61,17 @@ Compact style as a single-row white bar across the bottom, for sites that want t
     "headingColor": "#111827",
     "btnBorderRadius": "6px",
     "textSize": "13px",
-    "headingSize": "15px"
+    "headingSize": "15px",
+    "fontFamily": "sans-serif"
   }
 }
 ```
 
 ## Compact top bar, dark
 
-![v2 consent banner in the compact style as a single-row near-black bar across the top of a dark page: a white heading on the left, then the white message with an underlined white Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right.](img/compact-top-bar-dark.png)
+![v2 consent banner in the compact style as a single-row near-black bar across the top of a dark page: a white heading on the left, then the white message with an underlined white Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right. The page and the banner both use DejaVu Sans Mono.](img/compact-top-bar-dark.png)
 
-Compact style as a single-row dark bar across the top, with white text, for dark-themed sites.
+Compact style as a single-row dark bar across the top, with white text, for dark-themed sites. Font: set to "site", so it uses the site's own DejaVu Sans Mono.
 
 ```json
 {
@@ -88,16 +90,17 @@ Compact style as a single-row dark bar across the top, with white text, for dark
     "headingColor": "#ffffff",
     "btnBorderRadius": "6px",
     "textSize": "13px",
-    "headingSize": "15px"
+    "headingSize": "15px",
+    "fontFamily": "site"
   }
 }
 ```
 
 ## Compact floating card
 
-![v2 consent banner in the compact style as a wide pale violet card floating at the bottom of a pale violet page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link below it, then pill-shaped Private, Personalized and Customize buttons in a row at the left.](img/compact-floating-card.png)
+![v2 consent banner in the compact style as a wide pale violet card floating at the bottom of a pale violet page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link below it, then pill-shaped Private, Personalized and Customize buttons in a row at the left. The page and the banner both use DejaVu Serif.](img/compact-floating-card.png)
 
-Compact style as a wide pale-violet card floating at the bottom, with pill-shaped buttons.
+Compact style as a wide pale-violet card floating at the bottom, with pill-shaped buttons. Font: set to "site", so it uses the site's own DejaVu Serif.
 
 ```json
 {
@@ -116,16 +119,17 @@ Compact style as a wide pale-violet card floating at the bottom, with pill-shape
     "headingColor": "#1f2937",
     "btnBorderRadius": "25px",
     "textSize": "13px",
-    "headingSize": "15px"
+    "headingSize": "15px",
+    "fontFamily": "site"
   }
 }
 ```
 
 ## Standard bottom card
 
-![v2 consent banner in the standard style as a wide white card floating at the bottom of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then grey-bordered Private, Balanced, Personalized and Customize buttons in one centred row.](img/standard-bottom-card.png)
+![v2 consent banner in the standard style as a wide white card floating at the bottom of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then grey-bordered Private, Balanced, Personalized and Customize buttons in one centred row. The page and the banner both use Lato.](img/standard-bottom-card.png)
 
-Standard style as a wide white card floating at the bottom, with all three levels.
+Standard style as a wide white card floating at the bottom, with all three levels. Font: set to "site", so it uses the site's own Lato.
 
 ```json
 {
@@ -144,16 +148,17 @@ Standard style as a wide white card floating at the bottom, with all three level
     "headingColor": "#111827",
     "btnBorderRadius": "6px",
     "textSize": "13px",
-    "headingSize": "15px"
+    "headingSize": "15px",
+    "fontFamily": "site"
   }
 }
 ```
 
 ## Standard centered
 
-![v2 consent banner in the standard style as a cream panel centred over a cream page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pill-shaped Private, Balanced, Personalized and Customize buttons in one centred row.](img/standard-center.png)
+![v2 consent banner in the standard style as a cream panel centred over a cream page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pill-shaped Private, Balanced, Personalized and Customize buttons in one centred row. The page and the banner both use Century Schoolbook.](img/standard-center.png)
 
-Standard style as a cream panel centred on the page, with pill-shaped buttons, for warm, editorial sites.
+Standard style as a cream panel centred on the page, with pill-shaped buttons, for warm, editorial sites. Font: set to "site", so it uses the site's own Century Schoolbook.
 
 ```json
 {
@@ -172,16 +177,17 @@ Standard style as a cream panel centred on the page, with pill-shaped buttons, f
     "headingColor": "#292524",
     "btnBorderRadius": "25px",
     "textSize": "13px",
-    "headingSize": "15px"
+    "headingSize": "15px",
+    "fontFamily": "site"
   }
 }
 ```
 
 ## Standard right panel
 
-![v2 consent banner in the standard style as a near-black panel running the full height of the right side of a dark page: the site domain and the download and close icons at the top, a centred white heading and message with an underlined white Privacy policy link, then square-cornered Private, Balanced and Personalized buttons, with a square-cornered Customize button on its own row below them.](img/standard-right-panel.png)
+![v2 consent banner in the standard style as a near-black panel running the full height of the right side of a dark page: the site domain and the download and close icons at the top, a centred white heading and message with an underlined white Privacy policy link, then square-cornered Private, Balanced and Personalized buttons, with a square-cornered Customize button on its own row below them. The page and the banner both use Liberation Sans Narrow.](img/standard-right-panel.png)
 
-Standard style as a full-height dark panel down the right side, with square-cornered buttons.
+Standard style as a full-height dark panel down the right side, with square-cornered buttons. Font: set to "site", so it uses the site's own Liberation Sans Narrow.
 
 ```json
 {
@@ -200,16 +206,17 @@ Standard style as a full-height dark panel down the right side, with square-corn
     "headingColor": "#ffffff",
     "btnBorderRadius": "0px",
     "textSize": "13px",
-    "headingSize": "15px"
+    "headingSize": "15px",
+    "fontFamily": "site"
   }
 }
 ```
 
 ## Raised right card
 
-![v2 consent banner in the standard style as a white card floating at the bottom right of a pale grey page, in a sans-serif system font: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then white Private, Balanced and Personalized buttons with soft shadows, and a raised indigo Customize button with white text centred on its own row below them.](img/raised-right-card.png)
+![v2 consent banner in the standard style as a white card floating at the bottom right of a pale grey page, in a sans-serif system font: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then white Private, Balanced and Personalized buttons with soft shadows, and a raised indigo Customize button with white text centred on its own row below them. The page and the banner both use a system font.](img/raised-right-card.png)
 
-Standard style as a white card floating at the bottom right, with the raised button style in indigo, all three levels and the system font.
+Standard style as a white card floating at the bottom right, with the raised button style in indigo, all three levels and the system font. Font: set to the system font, matching the site.
 
 ```json
 {
@@ -237,9 +244,9 @@ Standard style as a white card floating at the bottom right, with the raised but
 
 ## Solid left card, dark
 
-![v2 consent banner in the standard style as a near-black card floating at the bottom left of a dark page, in a sans-serif font: the site domain at top left with download and close icons at top right, a centred white heading and message with an underlined white Privacy policy link, then pale mint Private and Personalized buttons and a solid mint Customize button with black text.](img/solid-left-dark.png)
+![v2 consent banner in the standard style as a near-black card floating at the bottom left of a dark page, in a sans-serif font: the site domain at top left with download and close icons at top right, a centred white heading and message with an underlined white Privacy policy link, then pale mint Private and Personalized buttons and a solid mint Customize button with black text. The page and the banner both use a sans-serif font.](img/solid-left-dark.png)
 
-Standard style as a dark card floating at the bottom left, with the solid button style in mint, two choices and a sans-serif font, for dark-themed sites.
+Standard style as a dark card floating at the bottom left, with the solid button style in mint, two choices and a sans-serif font, for dark-themed sites. Font: set to the sans-serif font, matching the site.
 
 ```json
 {
@@ -267,9 +274,9 @@ Standard style as a dark card floating at the bottom left, with the solid button
 
 ## Serif top card
 
-![v2 consent banner in the standard style as a white card floating at the top of a white page, in serif type: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale rose Private, Balanced and Personalized buttons and a deep rose Customize button with white text.](img/serif-top-card.png)
+![v2 consent banner in the standard style as a white card floating at the top of a white page, in serif type: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale rose Private, Balanced and Personalized buttons and a deep rose Customize button with white text. The page and the banner both use a serif font.](img/serif-top-card.png)
 
-Standard style as a white card floating at the top, with serif type and a deep-rose button, for editorial sites.
+Standard style as a white card floating at the top, with serif type and a deep-rose button, for editorial sites. Font: set to the serif font, matching the site.
 
 ```json
 {
@@ -297,9 +304,9 @@ Standard style as a white card floating at the top, with serif type and a deep-r
 
 ## Brand-colour compact bar
 
-![v2 consent banner in the compact style as a single-row deep purple bar across the bottom of a pale lavender page: the white heading on the left, the white message with an underlined Privacy policy link, cream Private and Personalized buttons, an amber Customize button, then download and close icons.](img/brand-color-compact-bar.png)
+![v2 consent banner in the compact style as a single-row deep purple bar across the bottom of a pale lavender page: the white heading on the left, the white message with an underlined Privacy policy link, cream Private and Personalized buttons, an amber Customize button, then download and close icons. The page and the banner both use Century Schoolbook.](img/brand-color-compact-bar.png)
 
-Compact style as a bar across the bottom filled with a deep-purple brand colour, with light level buttons and an amber Customize button.
+Compact style as a bar across the bottom filled with a deep-purple brand colour, with light level buttons and an amber Customize button. Font: set to "site", so it uses the site's own Century Schoolbook.
 
 ```json
 {
@@ -319,16 +326,17 @@ Compact style as a bar across the bottom filled with a deep-purple brand colour,
     "bannerColor": "#3b0764",
     "textColor": "#ffffff",
     "headingColor": "#ffffff",
-    "buttonStyle": "solid"
+    "buttonStyle": "solid",
+    "fontFamily": "site"
   }
 }
 ```
 
 ## Large text card
 
-![v2 consent banner in the standard style as a wide white card floating at the bottom of a white page, with larger text: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale green Private, Balanced and Personalized buttons and a green Customize button with white text.](img/large-text-card.png)
+![v2 consent banner in the standard style as a wide white card floating at the bottom of a white page, with larger text: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale green Private, Balanced and Personalized buttons and a green Customize button with white text. The page and the banner both use DejaVu Sans.](img/large-text-card.png)
 
-Standard style as a wide white card floating at the bottom, with larger text, for readability-first sites.
+Standard style as a wide white card floating at the bottom, with larger text, for readability-first sites. Font: set to "site", so it uses the site's own DejaVu Sans.
 
 ```json
 {
@@ -348,16 +356,17 @@ Standard style as a wide white card floating at the bottom, with larger text, fo
     "bannerColor": "#ffffff",
     "textColor": "#1f2937",
     "headingColor": "#111827",
-    "buttonStyle": "solid"
+    "buttonStyle": "solid",
+    "fontFamily": "site"
   }
 }
 ```
 
 ## Compact, two choices
 
-![v2 consent banner in the compact style as a white card floating at the bottom of a pale cream page: the heading and message with an underlined Privacy policy link on the left, then pill-shaped Private, Personalized and Customize buttons with amber borders, and download and close icons on the right.](img/compact-two-choices.png)
+![v2 consent banner in the compact style as a white card floating at the bottom of a pale cream page: the heading and message with an underlined Privacy policy link on the left, then pill-shaped Private, Personalized and Customize buttons with amber borders, and download and close icons on the right. The page and the banner both use a system font.](img/compact-two-choices.png)
 
-Compact style as a white card floating at the bottom, with two choices and amber outline buttons.
+Compact style as a white card floating at the bottom, with two choices and amber outline buttons. Font: set to the system font, matching the site.
 
 ```json
 {
@@ -376,16 +385,17 @@ Compact style as a white card floating at the bottom, with two choices and amber
     "btnTextColor": "#ffffff",
     "bannerColor": "#ffffff",
     "textColor": "#1c1917",
-    "headingColor": "#1c1917"
+    "headingColor": "#1c1917",
+    "fontFamily": "system"
   }
 }
 ```
 
 ## New app default on a phone
 
-![v2 consent banner in the standard style on a phone-sized screen, as a white card floating at the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button side by side in one row.](img/default-left-phone.png)
+![v2 consent banner in the standard style on a phone-sized screen, as a white card floating at the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button side by side in one row. The page and the banner both use a system font.](img/default-left-phone.png)
 
-The new app default on a phone, with two choices: the heading moves into the top row, and both level buttons and Customize fit side by side in one row.
+The new app default on a phone, with two choices: the heading moves into the top row, and both level buttons and Customize fit side by side in one row. Font: set to the system font, matching the site.
 
 ```json
 {
@@ -405,16 +415,17 @@ The new app default on a phone, with two choices: the heading moves into the top
     "btnBorderRadius": "8px",
     "textSize": "13px",
     "headingSize": "15px",
-    "buttonStyle": "solid"
+    "buttonStyle": "solid",
+    "fontFamily": "system"
   }
 }
 ```
 
 ## Compact on a phone
 
-![v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons side by side in one row.](img/compact-phone.png)
+![v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons side by side in one row. The page and the banner both use Lato.](img/compact-phone.png)
 
-Compact style on a phone: two level buttons and a Customize button side by side in one row.
+Compact style on a phone: two level buttons and a Customize button side by side in one row. Font: set to "site", so it uses the site's own Lato.
 
 ```json
 {
@@ -433,16 +444,17 @@ Compact style on a phone: two level buttons and a Customize button side by side 
     "headingColor": "#111827",
     "btnBorderRadius": "6px",
     "textSize": "13px",
-    "headingSize": "15px"
+    "headingSize": "15px",
+    "fontFamily": "site"
   }
 }
 ```
 
 ## Standard on a phone
 
-![v2 consent banner in the standard style on a phone-sized screen, as an off-white card floating at the bottom of an off-white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Balanced and Personalized buttons in one row, with the Customize button wrapping onto a second row.](img/standard-phone.png)
+![v2 consent banner in the standard style on a phone-sized screen, as an off-white card floating at the bottom of an off-white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Balanced and Personalized buttons in one row, with the Customize button wrapping onto a second row. The page and the banner both use a serif font.](img/standard-phone.png)
 
-Standard style on a phone: the heading moves into the top row, and the three levels and Customize share one row that wraps.
+Standard style on a phone: the heading moves into the top row, and the three levels and Customize share one row that wraps. Font: set to the serif font, matching the site.
 
 ```json
 {
@@ -461,7 +473,8 @@ Standard style on a phone: the heading moves into the top row, and the three lev
     "headingColor": "#111827",
     "btnBorderRadius": "6px",
     "textSize": "13px",
-    "headingSize": "15px"
+    "headingSize": "15px",
+    "fontFamily": "serif"
   }
 }
 ```

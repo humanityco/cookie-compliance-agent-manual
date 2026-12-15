@@ -3,12 +3,13 @@
     "id": "minimal-card",
     "engine": "v1",
     "title": "Minimal card",
-    "caption": "A quiet off-white card with a near-black button, for minimal and monochrome sites.",
-    "alt": "Cookie consent banner as a floating off-white card at the bottom of a light page, with dark grey text and a near-black Save my preferences button with slightly rounded corners.",
+    "caption": "A quiet off-white card with a near-black button, for minimal and monochrome sites. Font: set to \"site\", so it uses the site's own Lato.",
+    "alt": "Cookie consent banner as a floating off-white card at the bottom of a light page, with dark grey text and a near-black Save my preferences button with slightly rounded corners. The page and the banner both use Lato.",
     "site": {
       "background": "#fafafa",
       "text": "#111827",
-      "accent": "#111827"
+      "accent": "#111827",
+      "font": "lato"
     },
     "design": {
       "position": "bottom",
@@ -22,19 +23,21 @@
       "headingColor": "#434f58",
       "btnBorderRadius": "6px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "dark-mint-bar",
     "engine": "v1",
     "title": "Dark mint bar",
-    "caption": "A wide dark bar across the bottom with a mint button, for dark-themed sites.",
-    "alt": "Cookie consent banner as a wide near-black bar across the bottom of a dark page, with white text and a mint green Save my preferences button with black text and slightly rounded corners.",
+    "caption": "A wide dark bar across the bottom with a mint button, for dark-themed sites. Font: set to \"site\", so it uses the site's own DejaVu Sans Mono.",
+    "alt": "Cookie consent banner as a wide near-black bar across the bottom of a dark page, with white text and a mint green Save my preferences button with black text and slightly rounded corners. The page and the banner both use DejaVu Sans Mono.",
     "site": {
       "background": "#0f1117",
       "text": "#e5e7eb",
-      "accent": "#20c19e"
+      "accent": "#20c19e",
+      "font": "mono"
     },
     "design": {
       "position": "bottom",
@@ -48,19 +51,21 @@
       "headingColor": "#ffffff",
       "btnBorderRadius": "6px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "corporate-top-bar",
     "engine": "v1",
     "title": "Corporate top bar",
-    "caption": "A wide white bar across the top with a navy, square-cornered button.",
-    "alt": "Cookie consent banner as a wide white bar across the top of a white page, with dark grey text and a navy blue Save my preferences button with square corners.",
+    "caption": "A wide white bar across the top with a navy, square-cornered button. Font: set to the sans-serif font, matching the site.",
+    "alt": "Cookie consent banner as a wide white bar across the top of a white page, with dark grey text and a navy blue Save my preferences button with square corners. The page and the banner both use a sans-serif font.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#1d3a8a"
+      "accent": "#1d3a8a",
+      "font": "sans-serif"
     },
     "design": {
       "position": "top",
@@ -74,19 +79,21 @@
       "headingColor": "#434f58",
       "btnBorderRadius": "0px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "sans-serif"
     }
   },
   {
     "id": "centered-violet",
     "engine": "v1",
     "title": "Centered violet",
-    "caption": "A wide pale-violet panel centred on the page, with a pill-shaped violet button and slightly smaller text.",
-    "alt": "Cookie consent banner as a wide pale violet panel centred vertically on a pale violet page, with smaller dark grey text and a violet pill-shaped Save my preferences button with fully rounded corners.",
+    "caption": "A wide pale-violet panel centred on the page, with a pill-shaped violet button and slightly smaller text. Font: set to \"site\", so it uses the site's own DejaVu Serif.",
+    "alt": "Cookie consent banner as a wide pale violet panel centred vertically on a pale violet page, with smaller dark grey text and a violet pill-shaped Save my preferences button with fully rounded corners. The page and the banner both use DejaVu Serif.",
     "site": {
       "background": "#f5f3ff",
       "text": "#1f2937",
-      "accent": "#7c3aed"
+      "accent": "#7c3aed",
+      "font": "dejavu-serif"
     },
     "design": {
       "position": "center",
@@ -100,19 +107,21 @@
       "headingColor": "#434f58",
       "btnBorderRadius": "25px",
       "textSize": "12px",
-      "headingSize": "14px"
+      "headingSize": "14px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "warm-left-card",
     "engine": "v1",
     "title": "Warm left card",
-    "caption": "A narrow cream card at the bottom left with a burnt-orange pill button, for warm, editorial sites.",
-    "alt": "Cookie consent banner as a narrow cream card floating at the bottom left of a cream page, with dark grey text and a burnt orange pill-shaped Save my preferences button with fully rounded corners.",
+    "caption": "A narrow cream card at the bottom left with a burnt-orange pill button, for warm, editorial sites. Font: set to \"site\", so it uses the site's own Century Schoolbook.",
+    "alt": "Cookie consent banner as a narrow cream card floating at the bottom left of a cream page, with dark grey text and a burnt orange pill-shaped Save my preferences button with fully rounded corners. The page and the banner both use Century Schoolbook.",
     "site": {
       "background": "#fdf6ec",
       "text": "#292524",
-      "accent": "#c2410c"
+      "accent": "#c2410c",
+      "font": "century"
     },
     "design": {
       "position": "left",
@@ -126,19 +135,21 @@
       "headingColor": "#434f58",
       "btnBorderRadius": "25px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "dark-rose-side-panel",
     "engine": "v1",
     "title": "Dark rose side panel",
-    "caption": "A full-height dark panel down the right side with a rose, square-cornered button.",
-    "alt": "Cookie consent banner as a tall near-black panel running the full height of the right side of a dark page, with white text and a rose pink Save my preferences button with black text and square corners.",
+    "caption": "A full-height dark panel down the right side with a rose, square-cornered button. Font: set to \"site\", so it uses the site's own Liberation Sans Narrow.",
+    "alt": "Cookie consent banner as a tall near-black panel running the full height of the right side of a dark page, with white text and a rose pink Save my preferences button with black text and square corners. The page and the banner both use Liberation Sans Narrow.",
     "site": {
       "background": "#18181b",
       "text": "#e4e4e7",
-      "accent": "#f43f5e"
+      "accent": "#f43f5e",
+      "font": "narrow"
     },
     "design": {
       "position": "right",
@@ -152,19 +163,21 @@
       "headingColor": "#ffffff",
       "btnBorderRadius": "0px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "large-text-teal",
     "engine": "v1",
     "title": "Large text teal",
-    "caption": "A white bottom card with a teal button and larger text, for readability-first sites.",
-    "alt": "Cookie consent banner as a floating white card at the bottom of a white page, with larger dark grey text and a teal Save my preferences button with slightly rounded corners.",
+    "caption": "A white bottom card with a teal button and larger text, for readability-first sites. Font: set to \"site\", so it uses the site's own DejaVu Sans.",
+    "alt": "Cookie consent banner as a floating white card at the bottom of a white page, with larger dark grey text and a teal Save my preferences button with slightly rounded corners. The page and the banner both use DejaVu Sans.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#0f766e"
+      "accent": "#0f766e",
+      "font": "dejavu-sans"
     },
     "design": {
       "position": "bottom",
@@ -178,19 +191,21 @@
       "headingColor": "#434f58",
       "btnBorderRadius": "6px",
       "textSize": "15px",
-      "headingSize": "18px"
+      "headingSize": "18px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "blue-top-card",
     "engine": "v1",
     "title": "Blue top card",
-    "caption": "A white card floating at the top with a bright blue button, for clean product sites.",
-    "alt": "Cookie consent banner as a floating white card at the top of a white page, with dark grey text and a bright blue Save my preferences button with slightly rounded corners.",
+    "caption": "A white card floating at the top with a bright blue button, for clean product sites. Font: set to the system font, matching the site.",
+    "alt": "Cookie consent banner as a floating white card at the top of a white page, with dark grey text and a bright blue Save my preferences button with slightly rounded corners. The page and the banner both use a system font.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#1f6feb"
+      "accent": "#1f6feb",
+      "font": "system"
     },
     "design": {
       "position": "top",
@@ -204,19 +219,21 @@
       "headingColor": "#434f58",
       "btnBorderRadius": "6px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "system"
     }
   },
   {
     "id": "serif-editorial-card",
     "engine": "v1",
     "title": "Serif editorial card",
-    "caption": "A white card floating at the bottom with serif type and a deep-green button, for publishing and editorial sites.",
-    "alt": "Cookie consent banner as a white card floating at the bottom of a white page, in serif type, with dark text, a grey selected Private level beside white Balanced and Personalized levels, and a deep green Save my preferences button with green Customize, Privacy policy and Do Not Sell links.",
+    "caption": "A white card floating at the bottom with serif type and a deep-green button, for publishing and editorial sites. Font: set to the serif font, matching the site.",
+    "alt": "Cookie consent banner as a white card floating at the bottom of a white page, in serif type, with dark text, a grey selected Private level beside white Balanced and Personalized levels, and a deep green Save my preferences button with green Customize, Privacy policy and Do Not Sell links. The page and the banner both use a serif font.",
     "site": {
       "background": "#ffffff",
       "text": "#1c1917",
-      "accent": "#166534"
+      "accent": "#166534",
+      "font": "serif"
     },
     "design": {
       "position": "bottom",
@@ -238,12 +255,13 @@
     "id": "brand-color-bar",
     "engine": "v1",
     "title": "Brand-colour bar",
-    "caption": "A wide bar across the bottom filled with a deep-purple brand colour, with an amber button, for sites that want the banner in their brand colour.",
-    "alt": "Cookie consent banner as a wide deep purple bar across the bottom of a pale lavender page, with white text, a grey selected Private level beside white Balanced and Personalized levels, an amber Save my preferences button with black text, and amber Customize, Privacy policy and Do Not Sell links.",
+    "caption": "A wide bar across the bottom filled with a deep-purple brand colour, with an amber button, for sites that want the banner in their brand colour. Font: set to \"site\", so it uses the site's own Lato.",
+    "alt": "Cookie consent banner as a wide deep purple bar across the bottom of a pale lavender page, with white text, a grey selected Private level beside white Balanced and Personalized levels, an amber Save my preferences button with black text, and amber Customize, Privacy policy and Do Not Sell links. The page and the banner both use Lato.",
     "site": {
       "background": "#faf5ff",
       "text": "#1f2937",
-      "accent": "#3b0764"
+      "accent": "#3b0764",
+      "font": "lato"
     },
     "design": {
       "position": "bottom",
@@ -257,20 +275,22 @@
       "btnTextColor": "#000000",
       "bannerColor": "#3b0764",
       "textColor": "#ffffff",
-      "headingColor": "#ffffff"
+      "headingColor": "#ffffff",
+      "fontFamily": "site"
     }
   },
   {
     "id": "v1-phone",
     "engine": "v1",
     "title": "Bottom card on a phone",
-    "caption": "A white card on a phone with a blue button: the levels wrap onto two rows, and the links and Customize sit under the button.",
-    "alt": "Cookie consent banner on a phone-sized screen, as a white card across the lower part of a white page: the heading and message centred, a grey selected Private level and a white Balanced level in one row with Personalized below, a blue Save my preferences button, then blue Privacy policy and Do Not Sell links and a Customize toggle.",
+    "caption": "A white card on a phone with a blue button: the levels wrap onto two rows, and the links and Customize sit under the button. Font: set to the sans-serif font, matching the site.",
+    "alt": "Cookie consent banner on a phone-sized screen, as a white card across the lower part of a white page: the heading and message centred, a grey selected Private level and a white Balanced level in one row with Personalized below, a blue Save my preferences button, then blue Privacy policy and Do Not Sell links and a Customize toggle. The page and the banner both use a sans-serif font.",
     "viewport": "phone",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#1f6feb"
+      "accent": "#1f6feb",
+      "font": "sans-serif"
     },
     "design": {
       "position": "bottom",
@@ -284,19 +304,21 @@
       "btnTextColor": "#ffffff",
       "bannerColor": "#ffffff",
       "textColor": "#434f58",
-      "headingColor": "#434f58"
+      "headingColor": "#434f58",
+      "fontFamily": "sans-serif"
     }
   },
   {
     "id": "default-left-card",
     "engine": "v2",
     "title": "New app default",
-    "caption": "Standard style as a white card floating at the bottom left, with the solid button style in teal and two choices: the look a new app starts with.",
-    "alt": "v2 consent banner in the standard style as a white card floating at the bottom left of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button with white text, all with slightly rounded corners.",
+    "caption": "Standard style as a white card floating at the bottom left, with the solid button style in teal and two choices: the look a new app starts with. Font: set to the system font, matching the site.",
+    "alt": "v2 consent banner in the standard style as a white card floating at the bottom left of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button with white text, all with slightly rounded corners. The page and the banner both use a system font.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#0f766e"
+      "accent": "#0f766e",
+      "font": "system"
     },
     "config": {
       "bannerStyle": "standard"
@@ -314,7 +336,8 @@
       "btnBorderRadius": "8px",
       "textSize": "13px",
       "headingSize": "15px",
-      "buttonStyle": "solid"
+      "buttonStyle": "solid",
+      "fontFamily": "system"
     },
     "choices": 2
   },
@@ -322,13 +345,14 @@
     "id": "default-left-phone",
     "engine": "v2",
     "title": "New app default on a phone",
-    "caption": "The new app default on a phone, with two choices: the heading moves into the top row, and both level buttons and Customize fit side by side in one row.",
-    "alt": "v2 consent banner in the standard style on a phone-sized screen, as a white card floating at the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button side by side in one row.",
+    "caption": "The new app default on a phone, with two choices: the heading moves into the top row, and both level buttons and Customize fit side by side in one row. Font: set to the system font, matching the site.",
+    "alt": "v2 consent banner in the standard style on a phone-sized screen, as a white card floating at the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then pale teal Private and Personalized buttons and a solid teal Customize button side by side in one row. The page and the banner both use a system font.",
     "viewport": "phone",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#0f766e"
+      "accent": "#0f766e",
+      "font": "system"
     },
     "config": {
       "bannerStyle": "standard"
@@ -346,7 +370,8 @@
       "btnBorderRadius": "8px",
       "textSize": "13px",
       "headingSize": "15px",
-      "buttonStyle": "solid"
+      "buttonStyle": "solid",
+      "fontFamily": "system"
     },
     "choices": 2
   },
@@ -354,12 +379,13 @@
     "id": "compact-bottom-bar",
     "engine": "v2",
     "title": "Compact bottom bar",
-    "caption": "Compact style as a single-row white bar across the bottom, for sites that want the banner to take as little height as possible.",
-    "alt": "v2 consent banner in the compact style as a single-row white bar across the bottom of a white page: the heading on the left, then the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right.",
+    "caption": "Compact style as a single-row white bar across the bottom, for sites that want the banner to take as little height as possible. Font: set to the sans-serif font, matching the site.",
+    "alt": "v2 consent banner in the compact style as a single-row white bar across the bottom of a white page: the heading on the left, then the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right. The page and the banner both use a sans-serif font.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#1d3a8a"
+      "accent": "#1d3a8a",
+      "font": "sans-serif"
     },
     "config": {
       "bannerStyle": "compact"
@@ -376,19 +402,21 @@
       "headingColor": "#111827",
       "btnBorderRadius": "6px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "sans-serif"
     }
   },
   {
     "id": "compact-top-bar-dark",
     "engine": "v2",
     "title": "Compact top bar, dark",
-    "caption": "Compact style as a single-row dark bar across the top, with white text, for dark-themed sites.",
-    "alt": "v2 consent banner in the compact style as a single-row near-black bar across the top of a dark page: a white heading on the left, then the white message with an underlined white Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right.",
+    "caption": "Compact style as a single-row dark bar across the top, with white text, for dark-themed sites. Font: set to \"site\", so it uses the site's own DejaVu Sans Mono.",
+    "alt": "v2 consent banner in the compact style as a single-row near-black bar across the top of a dark page: a white heading on the left, then the white message with an underlined white Privacy policy link, then grey-bordered Private, Personalized and Customize buttons, with download and close icons at the far right. The page and the banner both use DejaVu Sans Mono.",
     "site": {
       "background": "#0f1117",
       "text": "#e5e7eb",
-      "accent": "#20c19e"
+      "accent": "#20c19e",
+      "font": "mono"
     },
     "config": {
       "bannerStyle": "compact"
@@ -405,19 +433,21 @@
       "headingColor": "#ffffff",
       "btnBorderRadius": "6px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "compact-floating-card",
     "engine": "v2",
     "title": "Compact floating card",
-    "caption": "Compact style as a wide pale-violet card floating at the bottom, with pill-shaped buttons.",
-    "alt": "v2 consent banner in the compact style as a wide pale violet card floating at the bottom of a pale violet page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link below it, then pill-shaped Private, Personalized and Customize buttons in a row at the left.",
+    "caption": "Compact style as a wide pale-violet card floating at the bottom, with pill-shaped buttons. Font: set to \"site\", so it uses the site's own DejaVu Serif.",
+    "alt": "v2 consent banner in the compact style as a wide pale violet card floating at the bottom of a pale violet page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link below it, then pill-shaped Private, Personalized and Customize buttons in a row at the left. The page and the banner both use DejaVu Serif.",
     "site": {
       "background": "#f5f3ff",
       "text": "#1f2937",
-      "accent": "#7c3aed"
+      "accent": "#7c3aed",
+      "font": "dejavu-serif"
     },
     "config": {
       "bannerStyle": "compact"
@@ -434,19 +464,21 @@
       "headingColor": "#1f2937",
       "btnBorderRadius": "25px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "standard-bottom-card",
     "engine": "v2",
     "title": "Standard bottom card",
-    "caption": "Standard style as a wide white card floating at the bottom, with all three levels.",
-    "alt": "v2 consent banner in the standard style as a wide white card floating at the bottom of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then grey-bordered Private, Balanced, Personalized and Customize buttons in one centred row.",
+    "caption": "Standard style as a wide white card floating at the bottom, with all three levels. Font: set to \"site\", so it uses the site's own Lato.",
+    "alt": "v2 consent banner in the standard style as a wide white card floating at the bottom of a white page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then grey-bordered Private, Balanced, Personalized and Customize buttons in one centred row. The page and the banner both use Lato.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#0f766e"
+      "accent": "#0f766e",
+      "font": "lato"
     },
     "config": {
       "bannerStyle": "standard"
@@ -463,19 +495,21 @@
       "headingColor": "#111827",
       "btnBorderRadius": "6px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "standard-center",
     "engine": "v2",
     "title": "Standard centered",
-    "caption": "Standard style as a cream panel centred on the page, with pill-shaped buttons, for warm, editorial sites.",
-    "alt": "v2 consent banner in the standard style as a cream panel centred over a cream page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pill-shaped Private, Balanced, Personalized and Customize buttons in one centred row.",
+    "caption": "Standard style as a cream panel centred on the page, with pill-shaped buttons, for warm, editorial sites. Font: set to \"site\", so it uses the site's own Century Schoolbook.",
+    "alt": "v2 consent banner in the standard style as a cream panel centred over a cream page: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then pill-shaped Private, Balanced, Personalized and Customize buttons in one centred row. The page and the banner both use Century Schoolbook.",
     "site": {
       "background": "#fdf6ec",
       "text": "#292524",
-      "accent": "#c2410c"
+      "accent": "#c2410c",
+      "font": "century"
     },
     "config": {
       "bannerStyle": "standard"
@@ -492,19 +526,21 @@
       "headingColor": "#292524",
       "btnBorderRadius": "25px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "standard-right-panel",
     "engine": "v2",
     "title": "Standard right panel",
-    "caption": "Standard style as a full-height dark panel down the right side, with square-cornered buttons.",
-    "alt": "v2 consent banner in the standard style as a near-black panel running the full height of the right side of a dark page: the site domain and the download and close icons at the top, a centred white heading and message with an underlined white Privacy policy link, then square-cornered Private, Balanced and Personalized buttons, with a square-cornered Customize button on its own row below them.",
+    "caption": "Standard style as a full-height dark panel down the right side, with square-cornered buttons. Font: set to \"site\", so it uses the site's own Liberation Sans Narrow.",
+    "alt": "v2 consent banner in the standard style as a near-black panel running the full height of the right side of a dark page: the site domain and the download and close icons at the top, a centred white heading and message with an underlined white Privacy policy link, then square-cornered Private, Balanced and Personalized buttons, with a square-cornered Customize button on its own row below them. The page and the banner both use Liberation Sans Narrow.",
     "site": {
       "background": "#18181b",
       "text": "#e4e4e7",
-      "accent": "#f43f5e"
+      "accent": "#f43f5e",
+      "font": "narrow"
     },
     "config": {
       "bannerStyle": "standard"
@@ -521,19 +557,21 @@
       "headingColor": "#ffffff",
       "btnBorderRadius": "0px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "raised-right-card",
     "engine": "v2",
     "title": "Raised right card",
-    "caption": "Standard style as a white card floating at the bottom right, with the raised button style in indigo, all three levels and the system font.",
-    "alt": "v2 consent banner in the standard style as a white card floating at the bottom right of a pale grey page, in a sans-serif system font: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then white Private, Balanced and Personalized buttons with soft shadows, and a raised indigo Customize button with white text centred on its own row below them.",
+    "caption": "Standard style as a white card floating at the bottom right, with the raised button style in indigo, all three levels and the system font. Font: set to the system font, matching the site.",
+    "alt": "v2 consent banner in the standard style as a white card floating at the bottom right of a pale grey page, in a sans-serif system font: the site domain at top left with download and close icons at top right, a centred heading and message with an underlined Privacy policy link, then white Private, Balanced and Personalized buttons with soft shadows, and a raised indigo Customize button with white text centred on its own row below them. The page and the banner both use a system font.",
     "site": {
       "background": "#f8fafc",
       "text": "#1f2937",
-      "accent": "#4338ca"
+      "accent": "#4338ca",
+      "font": "system"
     },
     "config": {
       "bannerStyle": "standard"
@@ -560,12 +598,13 @@
     "id": "solid-left-dark",
     "engine": "v2",
     "title": "Solid left card, dark",
-    "caption": "Standard style as a dark card floating at the bottom left, with the solid button style in mint, two choices and a sans-serif font, for dark-themed sites.",
-    "alt": "v2 consent banner in the standard style as a near-black card floating at the bottom left of a dark page, in a sans-serif font: the site domain at top left with download and close icons at top right, a centred white heading and message with an underlined white Privacy policy link, then pale mint Private and Personalized buttons and a solid mint Customize button with black text.",
+    "caption": "Standard style as a dark card floating at the bottom left, with the solid button style in mint, two choices and a sans-serif font, for dark-themed sites. Font: set to the sans-serif font, matching the site.",
+    "alt": "v2 consent banner in the standard style as a near-black card floating at the bottom left of a dark page, in a sans-serif font: the site domain at top left with download and close icons at top right, a centred white heading and message with an underlined white Privacy policy link, then pale mint Private and Personalized buttons and a solid mint Customize button with black text. The page and the banner both use a sans-serif font.",
     "site": {
       "background": "#0f1117",
       "text": "#e5e7eb",
-      "accent": "#20c19e"
+      "accent": "#20c19e",
+      "font": "sans-serif"
     },
     "config": {
       "bannerStyle": "standard"
@@ -592,13 +631,14 @@
     "id": "compact-phone",
     "engine": "v2",
     "title": "Compact on a phone",
-    "caption": "Compact style on a phone: two level buttons and a Customize button side by side in one row.",
-    "alt": "v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons side by side in one row.",
+    "caption": "Compact style on a phone: two level buttons and a Customize button side by side in one row. Font: set to \"site\", so it uses the site's own Lato.",
+    "alt": "v2 consent banner in the compact style on a phone-sized screen, as a white sheet across the bottom of a white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Personalized and Customize buttons side by side in one row. The page and the banner both use Lato.",
     "viewport": "phone",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#1f6feb"
+      "accent": "#1f6feb",
+      "font": "lato"
     },
     "config": {
       "bannerStyle": "compact"
@@ -615,20 +655,22 @@
       "headingColor": "#111827",
       "btnBorderRadius": "6px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "site"
     }
   },
   {
     "id": "standard-phone",
     "engine": "v2",
     "title": "Standard on a phone",
-    "caption": "Standard style on a phone: the heading moves into the top row, and the three levels and Customize share one row that wraps.",
-    "alt": "v2 consent banner in the standard style on a phone-sized screen, as an off-white card floating at the bottom of an off-white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Balanced and Personalized buttons in one row, with the Customize button wrapping onto a second row.",
+    "caption": "Standard style on a phone: the heading moves into the top row, and the three levels and Customize share one row that wraps. Font: set to the serif font, matching the site.",
+    "alt": "v2 consent banner in the standard style on a phone-sized screen, as an off-white card floating at the bottom of an off-white page: the heading in the top row beside download and close icons, the message with an underlined Privacy policy link, then grey-bordered Private, Balanced and Personalized buttons in one row, with the Customize button wrapping onto a second row. The page and the banner both use a serif font.",
     "viewport": "phone",
     "site": {
       "background": "#fafafa",
       "text": "#111827",
-      "accent": "#111827"
+      "accent": "#111827",
+      "font": "serif"
     },
     "config": {
       "bannerStyle": "standard"
@@ -645,19 +687,21 @@
       "headingColor": "#111827",
       "btnBorderRadius": "6px",
       "textSize": "13px",
-      "headingSize": "15px"
+      "headingSize": "15px",
+      "fontFamily": "serif"
     }
   },
   {
     "id": "serif-top-card",
     "engine": "v2",
     "title": "Serif top card",
-    "caption": "Standard style as a white card floating at the top, with serif type and a deep-rose button, for editorial sites.",
-    "alt": "v2 consent banner in the standard style as a white card floating at the top of a white page, in serif type: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale rose Private, Balanced and Personalized buttons and a deep rose Customize button with white text.",
+    "caption": "Standard style as a white card floating at the top, with serif type and a deep-rose button, for editorial sites. Font: set to the serif font, matching the site.",
+    "alt": "v2 consent banner in the standard style as a white card floating at the top of a white page, in serif type: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale rose Private, Balanced and Personalized buttons and a deep rose Customize button with white text. The page and the banner both use a serif font.",
     "site": {
       "background": "#ffffff",
       "text": "#1c1917",
-      "accent": "#9f1239"
+      "accent": "#9f1239",
+      "font": "serif"
     },
     "config": {
       "bannerStyle": "standard"
@@ -683,12 +727,13 @@
     "id": "brand-color-compact-bar",
     "engine": "v2",
     "title": "Brand-colour compact bar",
-    "caption": "Compact style as a bar across the bottom filled with a deep-purple brand colour, with light level buttons and an amber Customize button.",
-    "alt": "v2 consent banner in the compact style as a single-row deep purple bar across the bottom of a pale lavender page: the white heading on the left, the white message with an underlined Privacy policy link, cream Private and Personalized buttons, an amber Customize button, then download and close icons.",
+    "caption": "Compact style as a bar across the bottom filled with a deep-purple brand colour, with light level buttons and an amber Customize button. Font: set to \"site\", so it uses the site's own Century Schoolbook.",
+    "alt": "v2 consent banner in the compact style as a single-row deep purple bar across the bottom of a pale lavender page: the white heading on the left, the white message with an underlined Privacy policy link, cream Private and Personalized buttons, an amber Customize button, then download and close icons. The page and the banner both use Century Schoolbook.",
     "site": {
       "background": "#faf5ff",
       "text": "#1f2937",
-      "accent": "#3b0764"
+      "accent": "#3b0764",
+      "font": "century"
     },
     "config": {
       "bannerStyle": "compact"
@@ -706,19 +751,21 @@
       "bannerColor": "#3b0764",
       "textColor": "#ffffff",
       "headingColor": "#ffffff",
-      "buttonStyle": "solid"
+      "buttonStyle": "solid",
+      "fontFamily": "site"
     }
   },
   {
     "id": "large-text-card",
     "engine": "v2",
     "title": "Large text card",
-    "caption": "Standard style as a wide white card floating at the bottom, with larger text, for readability-first sites.",
-    "alt": "v2 consent banner in the standard style as a wide white card floating at the bottom of a white page, with larger text: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale green Private, Balanced and Personalized buttons and a green Customize button with white text.",
+    "caption": "Standard style as a wide white card floating at the bottom, with larger text, for readability-first sites. Font: set to \"site\", so it uses the site's own DejaVu Sans.",
+    "alt": "v2 consent banner in the standard style as a wide white card floating at the bottom of a white page, with larger text: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale green Private, Balanced and Personalized buttons and a green Customize button with white text. The page and the banner both use DejaVu Sans.",
     "site": {
       "background": "#ffffff",
       "text": "#111827",
-      "accent": "#15803d"
+      "accent": "#15803d",
+      "font": "dejavu-sans"
     },
     "config": {
       "bannerStyle": "standard"
@@ -736,19 +783,21 @@
       "bannerColor": "#ffffff",
       "textColor": "#1f2937",
       "headingColor": "#111827",
-      "buttonStyle": "solid"
+      "buttonStyle": "solid",
+      "fontFamily": "site"
     }
   },
   {
     "id": "compact-two-choices",
     "engine": "v2",
     "title": "Compact, two choices",
-    "caption": "Compact style as a white card floating at the bottom, with two choices and amber outline buttons.",
-    "alt": "v2 consent banner in the compact style as a white card floating at the bottom of a pale cream page: the heading and message with an underlined Privacy policy link on the left, then pill-shaped Private, Personalized and Customize buttons with amber borders, and download and close icons on the right.",
+    "caption": "Compact style as a white card floating at the bottom, with two choices and amber outline buttons. Font: set to the system font, matching the site.",
+    "alt": "v2 consent banner in the compact style as a white card floating at the bottom of a pale cream page: the heading and message with an underlined Privacy policy link on the left, then pill-shaped Private, Personalized and Customize buttons with amber borders, and download and close icons on the right. The page and the banner both use a system font.",
     "site": {
       "background": "#fffbeb",
       "text": "#1c1917",
-      "accent": "#b45309"
+      "accent": "#b45309",
+      "font": "system"
     },
     "config": {
       "bannerStyle": "compact"
@@ -766,7 +815,8 @@
       "btnTextColor": "#ffffff",
       "bannerColor": "#ffffff",
       "textColor": "#1c1917",
-      "headingColor": "#1c1917"
+      "headingColor": "#1c1917",
+      "fontFamily": "system"
     }
   }
 ]

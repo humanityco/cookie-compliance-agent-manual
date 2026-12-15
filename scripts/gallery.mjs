@@ -66,6 +66,21 @@ const BANNER_STYLES = ['standard', 'compact'];
 // v2 only, render-only: how many levels the first layer offers (sent as config.consentChoices).
 // Not in the copyable JSON, because Import design takes only bannerStyle from config.
 const CHOICES = [2, 3];
+// The sample page's font. The first three are the widget's own stacks (the same table as
+// FONT_STACKS in both widgets), so a banner set to "serif", "sans-serif" or "system" and its
+// page show one font. The others are a site's own font: the banner is set to "site" and inherits it.
+// Only fonts the render machine has are used, so each screenshot shows what a visitor sees.
+const PAGE_FONTS = {
+  'sans-serif': { label: 'sans-serif', stack: '"Arial", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", sans-serif' },
+  serif: { label: 'serif', stack: 'Georgia, "Times New Roman", Times, serif' },
+  system: { label: 'system', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' },
+  lato: { label: 'Lato', stack: 'Lato, "Helvetica Neue", Arial, sans-serif' },
+  'dejavu-serif': { label: 'DejaVu Serif', stack: '"DejaVu Serif", Georgia, serif' },
+  'dejavu-sans': { label: 'DejaVu Sans', stack: '"DejaVu Sans", Verdana, sans-serif' },
+  mono: { label: 'DejaVu Sans Mono', stack: '"DejaVu Sans Mono", "Courier New", monospace' },
+  century: { label: 'Century Schoolbook', stack: 'C059, "Century Schoolbook", serif' },
+  narrow: { label: 'Liberation Sans Narrow', stack: '"Liberation Sans Narrow", "Arial Narrow", sans-serif' },
+};
 // Screenshot sizes. Desktop is the default; "phone" shows the narrow-screen layout.
 const VIEWPORTS = {
   desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 },
@@ -165,6 +180,14 @@ function validate({ needImages }) {
     }
     for (const f of ['background', 'text', 'accent']) {
       if (!HEX.test(ex.site?.[f] ?? '')) errors.push(`${where}: site.${f} must be #rrggbb`);
+    }
+    // The page font and the banner font setting always agree: a widget font name means the page uses
+    // that same stack; "site" means the page uses a font of its own, which the banner inherits.
+    const pf = PAGE_FONTS[ex.site?.font];
+    if (!pf) errors.push(`${where}: site.font must be one of ${Object.keys(PAGE_FONTS).join('|')}`);
+    else if (!ex.design?.fontFamily) errors.push(`${where}: design.fontFamily is required, so the banner font is stated`);
+    else if (ex.design.fontFamily === 'site' ? ['sans-serif', 'serif', 'system'].includes(ex.site.font) : ex.design.fontFamily !== ex.site.font) {
+      errors.push(`${where}: design.fontFamily "${ex.design.fontFamily}" does not match site.font "${ex.site.font}"`);
     }
     if ('viewport' in ex && ex.viewport !== 'phone') errors.push(`${where}: viewport must be "phone" (or left out for desktop)`);
     // bannerStyle exists only in v2; v1 would ignore it, so a v1 example carrying it would mislead.
@@ -594,6 +617,7 @@ const v2Config = (ex) => ({
 // shows the banner in context. The widget script is the only external URL.
 function mockPage(ex) {
   const { background: bg, text, accent } = ex.site;
+  const font = PAGE_FONTS[ex.site.font].stack;
   // Mock call-to-action label: black or white, whichever reads better on the accent.
   const ctaText = contrast('#000000', accent) >= contrast('#ffffff', accent) ? '#000000' : '#ffffff';
   const huOptions = ex.engine === 'v1'
@@ -609,14 +633,14 @@ function mockPage(ex) {
 <script>var huOptions = ${JSON.stringify(huOptions)};</script>
 <script src="${ENGINES[ex.engine].widget}" charset="utf-8"></script>
 <style>
-  body { margin: 0; background: ${bg}; color: ${text}; font-family: Georgia, "Times New Roman", serif; }
+  body { margin: 0; background: ${bg}; color: ${text}; font-family: ${font}; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 22px 64px; border-bottom: 1px solid ${text}22; }
   .mark { font-size: 24px; font-weight: 700; letter-spacing: 0.02em; }
-  nav a { color: ${text}; text-decoration: none; margin-left: 28px; font-family: system-ui, sans-serif; font-size: 15px; }
+  nav a { color: ${text}; text-decoration: none; margin-left: 28px; font-size: 15px; }
   .hero { padding: 72px 64px 40px; max-width: 760px; }
   .hero h1 { font-size: 46px; line-height: 1.15; margin: 0 0 18px; }
   .hero p { font-size: 19px; line-height: 1.6; margin: 0 0 26px; opacity: 0.85; }
-  .cta { display: inline-block; background: ${accent}; color: ${ctaText}; padding: 12px 26px; border-radius: 4px; font-family: system-ui, sans-serif; font-weight: 600; }
+  .cta { display: inline-block; background: ${accent}; color: ${ctaText}; padding: 12px 26px; border-radius: 4px; font-weight: 600; }
   .body { padding: 0 64px; max-width: 760px; font-size: 17px; line-height: 1.7; opacity: 0.8; }
   @media (max-width: 480px) {
     header { padding: 16px 20px; }

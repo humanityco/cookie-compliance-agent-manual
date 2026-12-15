@@ -8,9 +8,9 @@ These designs are for the v1 banner. For the v2 banner and its compact style, se
 
 ## Minimal card
 
-![Cookie consent banner as a floating off-white card at the bottom of a light page, with dark grey text and a near-black Save my preferences button with slightly rounded corners.](img/minimal-card.png)
+![Cookie consent banner as a floating off-white card at the bottom of a light page, with dark grey text and a near-black Save my preferences button with slightly rounded corners. The page and the banner both use Lato.](img/minimal-card.png)
 
-A quiet off-white card with a near-black button, for minimal and monochrome sites.
+A quiet off-white card with a near-black button, for minimal and monochrome sites. Font: set to "site", so it uses the site's own Lato.
 
 ```json
 {
@@ -25,15 +25,16 @@ A quiet off-white card with a near-black button, for minimal and monochrome site
   "headingColor": "#434f58",
   "btnBorderRadius": "6px",
   "textSize": "13px",
-  "headingSize": "15px"
+  "headingSize": "15px",
+  "fontFamily": "site"
 }
 ```
 
 ## Dark mint bar
 
-![Cookie consent banner as a wide near-black bar across the bottom of a dark page, with white text and a mint green Save my preferences button with black text and slightly rounded corners.](img/dark-mint-bar.png)
+![Cookie consent banner as a wide near-black bar across the bottom of a dark page, with white text and a mint green Save my preferences button with black text and slightly rounded corners. The page and the banner both use DejaVu Sans Mono.](img/dark-mint-bar.png)
 
-A wide dark bar across the bottom with a mint button, for dark-themed sites.
+A wide dark bar across the bottom with a mint button, for dark-themed sites. Font: set to "site", so it uses the site's own DejaVu Sans Mono.
 
 ```json
 {
@@ -48,15 +49,16 @@ A wide dark bar across the bottom with a mint button, for dark-themed sites.
   "headingColor": "#ffffff",
   "btnBorderRadius": "6px",
   "textSize": "13px",
-  "headingSize": "15px"
+  "headingSize": "15px",
+  "fontFamily": "site"
 }
 ```
 
 ## Corporate top bar
 
-![Cookie consent banner as a wide white bar across the top of a white page, with dark grey text and a navy blue Save my preferences button with square corners.](img/corporate-top-bar.png)
+![Cookie consent banner as a wide white bar across the top of a white page, with dark grey text and a navy blue Save my preferences button with square corners. The page and the banner both use a sans-serif font.](img/corporate-top-bar.png)
 
-A wide white bar across the top with a navy, square-cornered button.
+A wide white bar across the top with a navy, square-cornered button. Font: set to the sans-serif font, matching the site.
 
 ```json
 {
@@ -71,15 +73,16 @@ A wide white bar across the top with a navy, square-cornered button.
   "headingColor": "#434f58",
   "btnBorderRadius": "0px",
   "textSize": "13px",
-  "headingSize": "15px"
+  "headingSize": "15px",
+  "fontFamily": "sans-serif"
 }
 ```
 
 ## Centered violet
 
-![Cookie consent banner as a wide pale violet panel centred vertically on a pale violet page, with smaller dark grey text and a violet pill-shaped Save my preferences button with fully rounded corners.](img/centered-violet.png)
+![Cookie consent banner as a wide pale violet panel centred vertically on a pale violet page, with smaller dark grey text and a violet pill-shaped Save my preferences button with fully rounded corners. The page and the banner both use DejaVu Serif.](img/centered-violet.png)
 
-A wide pale-violet panel centred on the page, with a pill-shaped violet button and slightly smaller text.
+A wide pale-violet panel centred on the page, with a pill-shaped violet button and slightly smaller text. Font: set to "site", so it uses the site's own DejaVu Serif.
 
 ```json
 {
@@ -94,15 +97,16 @@ A wide pale-violet panel centred on the page, with a pill-shaped violet button a
   "headingColor": "#434f58",
   "btnBorderRadius": "25px",
   "textSize": "12px",
-  "headingSize": "14px"
+  "headingSize": "14px",
+  "fontFamily": "site"
 }
 ```
 
 ## Warm left card
 
-![Cookie consent banner as a narrow cream card floating at the bottom left of a cream page, with dark grey text and a burnt orange pill-shaped Save my preferences button with fully rounded corners.](img/warm-left-card.png)
+![Cookie consent banner as a narrow cream card floating at the bottom left of a cream page, with dark grey text and a burnt orange pill-shaped Save my preferences button with fully rounded corners. The page and the banner both use Century Schoolbook.](img/warm-left-card.png)
 
-A narrow cream card at the bottom left with a burnt-orange pill button, for warm, editorial sites.
+A narrow cream card at the bottom left with a burnt-orange pill button, for warm, editorial sites. Font: set to "site", so it uses the site's own Century Schoolbook.
 
 ```json
 {
@@ -117,15 +121,16 @@ A narrow cream card at the bottom left with a burnt-orange pill button, for warm
   "headingColor": "#434f58",
   "btnBorderRadius": "25px",
   "textSize": "13px",
-  "headingSize": "15px"
+  "headingSize": "15px",
+  "fontFamily": "site"
 }
 ```
 
 ## Dark rose side panel
 
-![Cookie consent banner as a tall near-black panel running the full height of the right side of a dark page, with white text and a rose pink Save my preferences button with black text and square corners.](img/dark-rose-side-panel.png)
+![Cookie consent banner as a tall near-black panel running the full height of the right side of a dark page, with white text and a rose pink Save my preferences button with black text and square corners. The page and the banner both use Liberation Sans Narrow.](img/dark-rose-side-panel.png)
 
-A full-height dark panel down the right side with a rose, square-cornered button.
+A full-height dark panel down the right side with a rose, square-cornered button. Font: set to "site", so it uses the site's own Liberation Sans Narrow.
 
 ```json
 {
@@ -140,15 +145,16 @@ A full-height dark panel down the right side with a rose, square-cornered button
   "headingColor": "#ffffff",
   "btnBorderRadius": "0px",
   "textSize": "13px",
-  "headingSize": "15px"
+  "headingSize": "15px",
+  "fontFamily": "site"
 }
 ```
 
 ## Large text teal
 
-![Cookie consent banner as a floating white card at the bottom of a white page, with larger dark grey text and a teal Save my preferences button with slightly rounded corners.](img/large-text-teal.png)
+![Cookie consent banner as a floating white card at the bottom of a white page, with larger dark grey text and a teal Save my preferences button with slightly rounded corners. The page and the banner both use DejaVu Sans.](img/large-text-teal.png)
 
-A white bottom card with a teal button and larger text, for readability-first sites.
+A white bottom card with a teal button and larger text, for readability-first sites. Font: set to "site", so it uses the site's own DejaVu Sans.
 
 ```json
 {
@@ -163,15 +169,16 @@ A white bottom card with a teal button and larger text, for readability-first si
   "headingColor": "#434f58",
   "btnBorderRadius": "6px",
   "textSize": "15px",
-  "headingSize": "18px"
+  "headingSize": "18px",
+  "fontFamily": "site"
 }
 ```
 
 ## Blue top card
 
-![Cookie consent banner as a floating white card at the top of a white page, with dark grey text and a bright blue Save my preferences button with slightly rounded corners.](img/blue-top-card.png)
+![Cookie consent banner as a floating white card at the top of a white page, with dark grey text and a bright blue Save my preferences button with slightly rounded corners. The page and the banner both use a system font.](img/blue-top-card.png)
 
-A white card floating at the top with a bright blue button, for clean product sites.
+A white card floating at the top with a bright blue button, for clean product sites. Font: set to the system font, matching the site.
 
 ```json
 {
@@ -186,15 +193,16 @@ A white card floating at the top with a bright blue button, for clean product si
   "headingColor": "#434f58",
   "btnBorderRadius": "6px",
   "textSize": "13px",
-  "headingSize": "15px"
+  "headingSize": "15px",
+  "fontFamily": "system"
 }
 ```
 
 ## Serif editorial card
 
-![Cookie consent banner as a white card floating at the bottom of a white page, in serif type, with dark text, a grey selected Private level beside white Balanced and Personalized levels, and a deep green Save my preferences button with green Customize, Privacy policy and Do Not Sell links.](img/serif-editorial-card.png)
+![Cookie consent banner as a white card floating at the bottom of a white page, in serif type, with dark text, a grey selected Private level beside white Balanced and Personalized levels, and a deep green Save my preferences button with green Customize, Privacy policy and Do Not Sell links. The page and the banner both use a serif font.](img/serif-editorial-card.png)
 
-A white card floating at the bottom with serif type and a deep-green button, for publishing and editorial sites.
+A white card floating at the bottom with serif type and a deep-green button, for publishing and editorial sites. Font: set to the serif font, matching the site.
 
 ```json
 {
@@ -216,9 +224,9 @@ A white card floating at the bottom with serif type and a deep-green button, for
 
 ## Brand-colour bar
 
-![Cookie consent banner as a wide deep purple bar across the bottom of a pale lavender page, with white text, a grey selected Private level beside white Balanced and Personalized levels, an amber Save my preferences button with black text, and amber Customize, Privacy policy and Do Not Sell links.](img/brand-color-bar.png)
+![Cookie consent banner as a wide deep purple bar across the bottom of a pale lavender page, with white text, a grey selected Private level beside white Balanced and Personalized levels, an amber Save my preferences button with black text, and amber Customize, Privacy policy and Do Not Sell links. The page and the banner both use Lato.](img/brand-color-bar.png)
 
-A wide bar across the bottom filled with a deep-purple brand colour, with an amber button, for sites that want the banner in their brand colour.
+A wide bar across the bottom filled with a deep-purple brand colour, with an amber button, for sites that want the banner in their brand colour. Font: set to "site", so it uses the site's own Lato.
 
 ```json
 {
@@ -233,15 +241,16 @@ A wide bar across the bottom filled with a deep-purple brand colour, with an amb
   "btnTextColor": "#000000",
   "bannerColor": "#3b0764",
   "textColor": "#ffffff",
-  "headingColor": "#ffffff"
+  "headingColor": "#ffffff",
+  "fontFamily": "site"
 }
 ```
 
 ## Bottom card on a phone
 
-![Cookie consent banner on a phone-sized screen, as a white card across the lower part of a white page: the heading and message centred, a grey selected Private level and a white Balanced level in one row with Personalized below, a blue Save my preferences button, then blue Privacy policy and Do Not Sell links and a Customize toggle.](img/v1-phone.png)
+![Cookie consent banner on a phone-sized screen, as a white card across the lower part of a white page: the heading and message centred, a grey selected Private level and a white Balanced level in one row with Personalized below, a blue Save my preferences button, then blue Privacy policy and Do Not Sell links and a Customize toggle. The page and the banner both use a sans-serif font.](img/v1-phone.png)
 
-A white card on a phone with a blue button: the levels wrap onto two rows, and the links and Customize sit under the button.
+A white card on a phone with a blue button: the levels wrap onto two rows, and the links and Customize sit under the button. Font: set to the sans-serif font, matching the site.
 
 ```json
 {
@@ -256,7 +265,8 @@ A white card on a phone with a blue button: the levels wrap onto two rows, and t
   "btnTextColor": "#ffffff",
   "bannerColor": "#ffffff",
   "textColor": "#434f58",
-  "headingColor": "#434f58"
+  "headingColor": "#434f58",
+  "fontFamily": "sans-serif"
 }
 ```
 
