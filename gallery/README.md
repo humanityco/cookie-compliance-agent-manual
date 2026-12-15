@@ -2,7 +2,7 @@
 
 # Banner design gallery
 
-Eight example designs for the Cookie Compliance banner. Each one is a screenshot of the real widget in preview mode, using one of its real layouts. The build checks body text and headings against the banner colour, and the button label, the selected and unselected level labels and the links against their backgrounds, at WCAG AA (4.5:1).
+Eleven example designs for the Cookie Compliance banner. Each one is a screenshot of the real widget in preview mode, using one of its real layouts. The build checks body text and headings against the banner colour, and the button label, the selected and unselected level labels and the links against their backgrounds, at WCAG AA (4.5:1).
 
 These designs are for the v1 banner. For the v2 banner and its compact style, see the [v2 banner design gallery](v2/README.md). For the banner on live sites, see [Real sites using the banner](../showcase.md).
 
@@ -187,6 +187,76 @@ A white card floating at the top with a bright blue button, for clean product si
   "btnBorderRadius": "6px",
   "textSize": "13px",
   "headingSize": "15px"
+}
+```
+
+## Serif editorial card
+
+![Cookie consent banner as a white card floating at the bottom of a white page, in serif type, with dark text, a grey selected Private level beside white Balanced and Personalized levels, and a deep green Save my preferences button with green Customize, Privacy policy and Do Not Sell links.](img/serif-editorial-card.png)
+
+A white card floating at the bottom with serif type and a deep-green button, for publishing and editorial sites.
+
+```json
+{
+  "position": "bottom",
+  "displayType": "floating",
+  "bannerOpacity": 1,
+  "borderColor": "#5e6a74",
+  "btnBorderRadius": "4px",
+  "textSize": "13px",
+  "headingSize": "15px",
+  "primaryColor": "#166534",
+  "btnTextColor": "#ffffff",
+  "bannerColor": "#ffffff",
+  "textColor": "#292524",
+  "headingColor": "#1c1917",
+  "fontFamily": "serif"
+}
+```
+
+## Brand-colour bar
+
+![Cookie consent banner as a wide deep purple bar across the bottom of a pale lavender page, with white text, a grey selected Private level beside white Balanced and Personalized levels, an amber Save my preferences button with black text, and amber Customize, Privacy policy and Do Not Sell links.](img/brand-color-bar.png)
+
+A wide bar across the bottom filled with a deep-purple brand colour, with an amber button, for sites that want the banner in their brand colour.
+
+```json
+{
+  "position": "bottom",
+  "displayType": "fixed",
+  "bannerOpacity": 1,
+  "borderColor": "#767676",
+  "btnBorderRadius": "6px",
+  "textSize": "13px",
+  "headingSize": "15px",
+  "primaryColor": "#fbbf24",
+  "btnTextColor": "#000000",
+  "bannerColor": "#3b0764",
+  "textColor": "#ffffff",
+  "headingColor": "#ffffff"
+}
+```
+
+## Bottom card on a phone
+
+![Cookie consent banner on a phone-sized screen, as a white card across the lower part of a white page: the heading and message centred, a grey selected Private level and a white Balanced level in one row with Personalized below, a blue Save my preferences button, then blue Privacy policy and Do Not Sell links and a Customize toggle.](img/v1-phone.png)
+
+A white card on a phone with a blue button: the levels wrap onto two rows, and the links and Customize sit under the button.
+
+```json
+{
+  "position": "bottom",
+  "displayType": "floating",
+  "bannerOpacity": 1,
+  "borderColor": "#5e6a74",
+  "btnBorderRadius": "6px",
+  "textSize": "13px",
+  "headingSize": "15px",
+  "primaryColor": "#1f6feb",
+  "btnTextColor": "#ffffff",
+  "bannerColor": "#ffffff",
+  "textColor": "#434f58",
+  "headingColor": "#434f58"
 }
 ```
 

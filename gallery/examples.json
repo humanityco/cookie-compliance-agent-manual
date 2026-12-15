@@ -208,6 +208,86 @@
     }
   },
   {
+    "id": "serif-editorial-card",
+    "engine": "v1",
+    "title": "Serif editorial card",
+    "caption": "A white card floating at the bottom with serif type and a deep-green button, for publishing and editorial sites.",
+    "alt": "Cookie consent banner as a white card floating at the bottom of a white page, in serif type, with dark text, a grey selected Private level beside white Balanced and Personalized levels, and a deep green Save my preferences button with green Customize, Privacy policy and Do Not Sell links.",
+    "site": {
+      "background": "#ffffff",
+      "text": "#1c1917",
+      "accent": "#166534"
+    },
+    "design": {
+      "position": "bottom",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "borderColor": "#5e6a74",
+      "btnBorderRadius": "4px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "primaryColor": "#166534",
+      "btnTextColor": "#ffffff",
+      "bannerColor": "#ffffff",
+      "textColor": "#292524",
+      "headingColor": "#1c1917",
+      "fontFamily": "serif"
+    }
+  },
+  {
+    "id": "brand-color-bar",
+    "engine": "v1",
+    "title": "Brand-colour bar",
+    "caption": "A wide bar across the bottom filled with a deep-purple brand colour, with an amber button, for sites that want the banner in their brand colour.",
+    "alt": "Cookie consent banner as a wide deep purple bar across the bottom of a pale lavender page, with white text, a grey selected Private level beside white Balanced and Personalized levels, an amber Save my preferences button with black text, and amber Customize, Privacy policy and Do Not Sell links.",
+    "site": {
+      "background": "#faf5ff",
+      "text": "#1f2937",
+      "accent": "#3b0764"
+    },
+    "design": {
+      "position": "bottom",
+      "displayType": "fixed",
+      "bannerOpacity": 1,
+      "borderColor": "#767676",
+      "btnBorderRadius": "6px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "primaryColor": "#fbbf24",
+      "btnTextColor": "#000000",
+      "bannerColor": "#3b0764",
+      "textColor": "#ffffff",
+      "headingColor": "#ffffff"
+    }
+  },
+  {
+    "id": "v1-phone",
+    "engine": "v1",
+    "title": "Bottom card on a phone",
+    "caption": "A white card on a phone with a blue button: the levels wrap onto two rows, and the links and Customize sit under the button.",
+    "alt": "Cookie consent banner on a phone-sized screen, as a white card across the lower part of a white page: the heading and message centred, a grey selected Private level and a white Balanced level in one row with Personalized below, a blue Save my preferences button, then blue Privacy policy and Do Not Sell links and a Customize toggle.",
+    "viewport": "phone",
+    "site": {
+      "background": "#ffffff",
+      "text": "#111827",
+      "accent": "#1f6feb"
+    },
+    "design": {
+      "position": "bottom",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "borderColor": "#5e6a74",
+      "btnBorderRadius": "6px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "primaryColor": "#1f6feb",
+      "btnTextColor": "#ffffff",
+      "bannerColor": "#ffffff",
+      "textColor": "#434f58",
+      "headingColor": "#434f58"
+    }
+  },
+  {
     "id": "default-left-card",
     "engine": "v2",
     "title": "New app default",
@@ -566,6 +646,127 @@
       "btnBorderRadius": "6px",
       "textSize": "13px",
       "headingSize": "15px"
+    }
+  },
+  {
+    "id": "serif-top-card",
+    "engine": "v2",
+    "title": "Serif top card",
+    "caption": "Standard style as a white card floating at the top, with serif type and a deep-rose button, for editorial sites.",
+    "alt": "v2 consent banner in the standard style as a white card floating at the top of a white page, in serif type: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale rose Private, Balanced and Personalized buttons and a deep rose Customize button with white text.",
+    "site": {
+      "background": "#ffffff",
+      "text": "#1c1917",
+      "accent": "#9f1239"
+    },
+    "config": {
+      "bannerStyle": "standard"
+    },
+    "design": {
+      "position": "top",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "borderColor": "#5e6a74",
+      "btnBorderRadius": "6px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "primaryColor": "#9f1239",
+      "btnTextColor": "#ffffff",
+      "bannerColor": "#ffffff",
+      "textColor": "#292524",
+      "headingColor": "#1c1917",
+      "buttonStyle": "solid",
+      "fontFamily": "serif"
+    }
+  },
+  {
+    "id": "brand-color-compact-bar",
+    "engine": "v2",
+    "title": "Brand-colour compact bar",
+    "caption": "Compact style as a bar across the bottom filled with a deep-purple brand colour, with light level buttons and an amber Customize button.",
+    "alt": "v2 consent banner in the compact style as a single-row deep purple bar across the bottom of a pale lavender page: the white heading on the left, the white message with an underlined Privacy policy link, cream Private and Personalized buttons, an amber Customize button, then download and close icons.",
+    "site": {
+      "background": "#faf5ff",
+      "text": "#1f2937",
+      "accent": "#3b0764"
+    },
+    "config": {
+      "bannerStyle": "compact"
+    },
+    "design": {
+      "position": "bottom",
+      "displayType": "fixed",
+      "bannerOpacity": 1,
+      "borderColor": "#c4b5fd",
+      "btnBorderRadius": "6px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "primaryColor": "#fbbf24",
+      "btnTextColor": "#000000",
+      "bannerColor": "#3b0764",
+      "textColor": "#ffffff",
+      "headingColor": "#ffffff",
+      "buttonStyle": "solid"
+    }
+  },
+  {
+    "id": "large-text-card",
+    "engine": "v2",
+    "title": "Large text card",
+    "caption": "Standard style as a wide white card floating at the bottom, with larger text, for readability-first sites.",
+    "alt": "v2 consent banner in the standard style as a wide white card floating at the bottom of a white page, with larger text: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale green Private, Balanced and Personalized buttons and a green Customize button with white text.",
+    "site": {
+      "background": "#ffffff",
+      "text": "#111827",
+      "accent": "#15803d"
+    },
+    "config": {
+      "bannerStyle": "standard"
+    },
+    "design": {
+      "position": "bottom",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "borderColor": "#5e6a74",
+      "btnBorderRadius": "8px",
+      "textSize": "16px",
+      "headingSize": "19px",
+      "primaryColor": "#15803d",
+      "btnTextColor": "#ffffff",
+      "bannerColor": "#ffffff",
+      "textColor": "#1f2937",
+      "headingColor": "#111827",
+      "buttonStyle": "solid"
+    }
+  },
+  {
+    "id": "compact-two-choices",
+    "engine": "v2",
+    "title": "Compact, two choices",
+    "caption": "Compact style as a white card floating at the bottom, with two choices and amber outline buttons.",
+    "alt": "v2 consent banner in the compact style as a white card floating at the bottom of a pale cream page: the heading and message with an underlined Privacy policy link on the left, then pill-shaped Private, Personalized and Customize buttons with amber borders, and download and close icons on the right.",
+    "site": {
+      "background": "#fffbeb",
+      "text": "#1c1917",
+      "accent": "#b45309"
+    },
+    "config": {
+      "bannerStyle": "compact"
+    },
+    "choices": 2,
+    "design": {
+      "position": "bottom",
+      "displayType": "floating",
+      "bannerOpacity": 1,
+      "borderColor": "#b45309",
+      "btnBorderRadius": "25px",
+      "textSize": "13px",
+      "headingSize": "15px",
+      "primaryColor": "#b45309",
+      "btnTextColor": "#ffffff",
+      "bannerColor": "#ffffff",
+      "textColor": "#1c1917",
+      "headingColor": "#1c1917"
     }
   }
 ]

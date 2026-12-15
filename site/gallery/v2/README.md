@@ -2,7 +2,7 @@
 
 # v2 banner design gallery
 
-Twelve example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1.
+Sixteen example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1.
 
 These designs are for the v2 banner. For the v1 banner, see the [v1 banner design gallery](../README.md). For the banner on live sites, see [Real sites using the banner](../../showcase.md).
 
@@ -261,6 +261,122 @@ Standard style as a dark card floating at the bottom left, with the solid button
     "headingSize": "15px",
     "buttonStyle": "solid",
     "fontFamily": "sans-serif"
+  }
+}
+```
+
+## Serif top card
+
+![v2 consent banner in the standard style as a white card floating at the top of a white page, in serif type: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale rose Private, Balanced and Personalized buttons and a deep rose Customize button with white text.](img/serif-top-card.png)
+
+Standard style as a white card floating at the top, with serif type and a deep-rose button, for editorial sites.
+
+```json
+{
+  "config": {
+    "bannerStyle": "standard"
+  },
+  "design": {
+    "position": "top",
+    "displayType": "floating",
+    "bannerOpacity": 1,
+    "borderColor": "#5e6a74",
+    "btnBorderRadius": "6px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "primaryColor": "#9f1239",
+    "btnTextColor": "#ffffff",
+    "bannerColor": "#ffffff",
+    "textColor": "#292524",
+    "headingColor": "#1c1917",
+    "buttonStyle": "solid",
+    "fontFamily": "serif"
+  }
+}
+```
+
+## Brand-colour compact bar
+
+![v2 consent banner in the compact style as a single-row deep purple bar across the bottom of a pale lavender page: the white heading on the left, the white message with an underlined Privacy policy link, cream Private and Personalized buttons, an amber Customize button, then download and close icons.](img/brand-color-compact-bar.png)
+
+Compact style as a bar across the bottom filled with a deep-purple brand colour, with light level buttons and an amber Customize button.
+
+```json
+{
+  "config": {
+    "bannerStyle": "compact"
+  },
+  "design": {
+    "position": "bottom",
+    "displayType": "fixed",
+    "bannerOpacity": 1,
+    "borderColor": "#c4b5fd",
+    "btnBorderRadius": "6px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "primaryColor": "#fbbf24",
+    "btnTextColor": "#000000",
+    "bannerColor": "#3b0764",
+    "textColor": "#ffffff",
+    "headingColor": "#ffffff",
+    "buttonStyle": "solid"
+  }
+}
+```
+
+## Large text card
+
+![v2 consent banner in the standard style as a wide white card floating at the bottom of a white page, with larger text: the site domain top left, a centred heading and message with an underlined Privacy policy link, then pale green Private, Balanced and Personalized buttons and a green Customize button with white text.](img/large-text-card.png)
+
+Standard style as a wide white card floating at the bottom, with larger text, for readability-first sites.
+
+```json
+{
+  "config": {
+    "bannerStyle": "standard"
+  },
+  "design": {
+    "position": "bottom",
+    "displayType": "floating",
+    "bannerOpacity": 1,
+    "borderColor": "#5e6a74",
+    "btnBorderRadius": "8px",
+    "textSize": "16px",
+    "headingSize": "19px",
+    "primaryColor": "#15803d",
+    "btnTextColor": "#ffffff",
+    "bannerColor": "#ffffff",
+    "textColor": "#1f2937",
+    "headingColor": "#111827",
+    "buttonStyle": "solid"
+  }
+}
+```
+
+## Compact, two choices
+
+![v2 consent banner in the compact style as a white card floating at the bottom of a pale cream page: the heading and message with an underlined Privacy policy link on the left, then pill-shaped Private, Personalized and Customize buttons with amber borders, and download and close icons on the right.](img/compact-two-choices.png)
+
+Compact style as a white card floating at the bottom, with two choices and amber outline buttons.
+
+```json
+{
+  "config": {
+    "bannerStyle": "compact"
+  },
+  "design": {
+    "position": "bottom",
+    "displayType": "floating",
+    "bannerOpacity": 1,
+    "borderColor": "#b45309",
+    "btnBorderRadius": "25px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "primaryColor": "#b45309",
+    "btnTextColor": "#ffffff",
+    "bannerColor": "#ffffff",
+    "textColor": "#1c1917",
+    "headingColor": "#1c1917"
   }
 }
 ```

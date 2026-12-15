@@ -236,7 +236,7 @@ function pngSize(ex) {
 
 // The count in generated copy comes from the source, so adding an example never leaves it stale.
 function count(n) {
-  const word = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
+  const word = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'][n] ?? String(n);
   return word[0].toUpperCase() + word.slice(1);
 }
 
