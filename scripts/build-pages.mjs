@@ -189,6 +189,13 @@ class SiteRenderer extends Renderer {
     const cls = lang ? ` class="language-${esc(lang.split(/\s/)[0])}"` : '';
     return `<div class="code"><pre tabindex="0"><code${cls}>${esc(text.replace(/\n$/, ''))}\n</code></pre></div>\n`;
   }
+  // A paragraph of nothing but two or more linked images is a row of screenshots
+  // (Real sites): <div class="shots">, laid out side by side in site.css.
+  paragraph(token) {
+    const parts = token.tokens.filter((t) => !(t.type === 'text' && !t.text.trim()));
+    const shots = parts.length > 1 && parts.every((t) => t.type === 'link' && t.tokens.length === 1 && t.tokens[0].type === 'image');
+    return shots ? `<div class="shots">\n${parts.map((t) => this.link(t)).join('\n')}\n</div>\n` : super.paragraph(token);
+  }
   table(token) {
     return `<div class="table-wrap" role="region" aria-label="Table" tabindex="0">\n${super.table(token)}</div>\n`;
   }
@@ -196,7 +203,7 @@ class SiteRenderer extends Renderer {
     return super.link({ ...token, href: rewrite(token.href, this.src) });
   }
   image(token) {
-    return super.image({ ...token, href: rewrite(token.href, this.src) });
+    return super.image({ ...token, href: rewrite(token.href, this.src) }).replace('<img ', '<img loading="lazy" ');
   }
 }
 

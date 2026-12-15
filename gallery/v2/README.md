@@ -4,7 +4,7 @@
 
 Twelve example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1.
 
-These designs are for the v2 banner. For the v1 banner, see the [v1 banner design gallery](../README.md).
+These designs are for the v2 banner. For the v1 banner, see the [v1 banner design gallery](../README.md). For the banner on live sites, see [Real sites using the banner](../../showcase.md).
 
 ## What v2 is
 

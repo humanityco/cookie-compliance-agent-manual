@@ -255,7 +255,7 @@ const TEXT = {
     intro: (n) => `${count(n)} example designs for the Cookie Compliance banner. Each one is a screenshot of the real widget in preview mode, using one of its real layouts. The build checks body text and headings against the banner colour, and the button label, the selected and unselected level labels and the links against their backgrounds, at WCAG AA (4.5:1).`,
     desc: (n) => `${count(n)} example Cookie Compliance consent banner designs, each with a screenshot and the exact design JSON, with text, button, level label and link colours checked against WCAG AA.`,
     // These designs are for the v1 banner; the other gallery covers the v2 one.
-    sibling: { lead: 'These designs are for the v1 banner.', text: 'For the v2 banner and its compact style, see the', name: 'v2 banner design gallery', md: 'v2/README.md', html: 'v2/', footer: 'v2 banner designs:' },
+    sibling: { lead: 'These designs are for the v1 banner.', text: 'For the v2 banner and its compact style, see the', name: 'v2 banner design gallery', md: 'v2/README.md', html: 'v2/', footer: 'v2 banner designs:', showcase: '../showcase.md' },
     before: [],
     after: [['Apply a design to your live banner', APPLY_V1]],
   },
@@ -263,7 +263,7 @@ const TEXT = {
     title: 'v2 banner design gallery',
     intro: (n) => `${count(n)} example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1.`,
     desc: (n) => `${count(n)} example designs for the v2 Cookie Compliance consent banner, in standard and compact styles, each with a screenshot and the exact design and config JSON, with every first-layer colour pair checked against WCAG AA.`,
-    sibling: { lead: 'These designs are for the v2 banner.', text: 'For the v1 banner, see the', name: 'v1 banner design gallery', md: '../README.md', html: '../', footer: 'v1 banner designs:' },
+    sibling: { lead: 'These designs are for the v2 banner.', text: 'For the v1 banner, see the', name: 'v1 banner design gallery', md: '../README.md', html: '../', footer: 'v1 banner designs:', showcase: '../../showcase.md' },
     before: [
       ['What v2 is', [
         'v2 is the new banner engine. Apps created in the dashboard, through the MCP server, or from the WordPress plugin 3.1.13 or later start on v2. Other apps (created earlier, or by an older plugin version) stay on v1 until the owner switches them, and the switch works both ways.',
@@ -318,7 +318,8 @@ const TEXT = {
 };
 
 // Markdown for the cross-link to the other gallery.
-const siblingMd = (s) => `${s.lead} ${s.text} [${s.name}](${s.md}).`;
+const REAL = 'For the banner on live sites, see'; // + a link to Real sites
+const siblingMd = (s) => `${s.lead} ${s.text} [${s.name}](${s.md}). ${REAL} [Real sites using the banner](${s.showcase}).`;
 
 // ---------- README.md ----------
 
@@ -506,7 +507,7 @@ ${header('gallery', new URL(url).pathname)}
 <main id="content">
   <h1>${esc(t.title)}</h1>
   <p class="tagline">${esc(t.intro(examples.length))}</p>
-  <p class="sibling">${esc(s.lead)} ${esc(s.text)} <a href="${s.html}">${esc(s.name)}</a>.</p>
+  <p class="sibling">${esc(s.lead)} ${esc(s.text)} <a href="${s.html}">${esc(s.name)}</a>. ${REAL} <a href="/showcase/">Real sites using the banner</a>.</p>
 
 ${t.before.map(sectionHtml).join('\n')}${t.before.length ? '\n' : ''}  <div class="grid">
 ${figures.join('\n')}

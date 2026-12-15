@@ -7,6 +7,8 @@ description: Make a Cookie Compliance consent banner look like the site it sits 
 
 MCP tool names below are written `demo.suggestDesign`; some clients list them as `demo_suggestDesign`.
 
+For matched banners on live sites, including one that follows a site's light and dark themes, see [Real sites using the banner](https://manual.hu-manity.co/showcase/).
+
 ## 1. Read the site's own colours — don't guess
 
 Look at the site's actual CSS (not the page as rendered): the brand/accent colour used on primary buttons or links, and the page or header background colour. If the site is visibly dark-themed, note that too. Guessed hex values produce a banner that clashes; measured ones don't.

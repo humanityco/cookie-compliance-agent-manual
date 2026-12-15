@@ -163,13 +163,19 @@ button.copy:hover { border-color: var(--accent); }
 .doors strong { display: block; color: var(--link); margin-bottom: 0.25rem; }
 .doors span { color: var(--muted); font-size: 0.92rem; }
 
-/* Screenshot tables (Real sites): computer and phone side by side; stacked on narrow screens. */
-.table-wrap table:has(img) { table-layout: fixed; }
-.table-wrap table:has(img) th, .table-wrap table:has(img) td { min-width: 0; }
-.table-wrap table:has(img) th:first-child, .table-wrap table:has(img) td:first-child { width: 68%; }
-.table-wrap table:has(img) td img { display: block; margin: 0 auto; border: 1px solid var(--border); border-radius: 6px; }
+/* Screenshot rows (Real sites): a paragraph of linked images becomes <div class="shots">
+   (build-pages.mjs). The page then uses the full column; text keeps its reading width.
+   Column widths follow the capture sizes (computer 1200x750, phone 390x844), so both
+   images end at the same height. */
+.doc:has(.shots) { max-width: none; }
+.doc:has(.shots) > :not(.shots, h2) { max-width: 46rem; }
+.shots { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.462fr); gap: 1rem; align-items: start; margin: 0 0 1.25rem; }
+.shots a { display: block; border-radius: 6px; }
+.shots img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 6px; }
+.shots a:first-child img { aspect-ratio: 1200 / 750; }
+.shots a:last-child img { aspect-ratio: 390 / 844; }
+.shots a:hover img { border-color: var(--accent); }
 @media (max-width: 640px) {
-  .table-wrap table:has(img) thead { display: none; }
-  .table-wrap table:has(img), .table-wrap table:has(img) tbody, .table-wrap table:has(img) tr, .table-wrap table:has(img) td { display: block; width: auto; }
-  .table-wrap table:has(img) td:first-child { width: auto; }
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .shots a:last-child { justify-self: center; width: 62%; }
 }
