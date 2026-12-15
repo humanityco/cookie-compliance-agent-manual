@@ -77,7 +77,7 @@ const PAGES = [
   { src: 'platforms.md', url: '/platforms/', section: 'start', label: 'Platforms',
     description: 'Where to put the Cookie Compliance snippet on WordPress, Shopify, Next.js, Nuxt, Astro, Angular, Vite, SvelteKit, Hugo, Gatsby, Docusaurus, Laravel, Django, Rails, Drupal, Joomla, Ghost, PrestaShop, Magento, Wix, Squarespace, Webflow, Framer, Google Tag Manager and plain HTML, and what to do on any other site.' },
   { src: 'showcase.md', url: '/showcase/', section: 'start', label: 'Real sites',
-    description: 'Four live sites that run the Cookie Compliance banner, shown on a computer and on a phone, with the owners\' agreement.' },
+    description: 'Six live sites that run the Cookie Compliance banner, shown on a computer and on a phone: four customer sites shown with their owners\' agreement, and two of our own.' },
   ...skills.map((n) => ({ src: `skills/${n}/SKILL.md`, url: `/skills/${n}/`, section: 'skills', kind: 'Skill', label: n,
     description: SKILL_DESCRIPTIONS[n] })),
   ...cookbooks.map((n) => ({ src: `cookbooks/${n}.md`, url: `/cookbooks/${n}/`, section: 'cookbooks', kind: 'Cookbook', label: n })),
