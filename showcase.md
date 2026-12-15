@@ -6,6 +6,16 @@ Each screenshot shows the public page only. The images were taken in November an
 
 For example designs you can copy, see the [design gallery](gallery/README.md) and the [v2 design gallery](gallery/v2/README.md). To match the banner to your own site, use the [match-site-design](skills/match-site-design/SKILL.md) skill.
 
+## Auricmedia
+
+Site: [auricmedia.net](https://www.auricmedia.net) · Banner: v1
+
+| Computer | Phone |
+|---|---|
+| ![Auricmedia home page on a computer. A near-black consent panel with a thin gold border and gold heading sits across the lower part of the page, with Private, Balanced and OK level buttons and a gold Save my preferences button.](showcase/img/auricmedia-net-desktop.webp) | ![Auricmedia home page on a phone. The same near-black and gold consent panel fills the lower part of the screen.](showcase/img/auricmedia-net-mobile.webp) |
+
+A dark panel with a gold border, gold heading and gold button, in the colours of the site's own theme. It is a full custom palette on a dark page.
+
 ## Old Town Party Boat
 
 Site: [oldtownpartyboat.com](https://oldtownpartyboat.com) · Banner: v2
@@ -25,16 +35,6 @@ Site: [buyabeam.com](https://buyabeam.com) · Banner: v2
 | ![Buy A Beam home page on a computer. A white consent card sits along the bottom with a slab-serif font that matches the site, and four outlined buttons: Reject All, Accept Some, Accept All and Customize.](showcase/img/buyabeam-com-desktop.webp) | ![Buy A Beam home page on a phone. A white consent card fills the lower part of the screen, in the same slab-serif font as the site.](showcase/img/buyabeam-com-mobile.webp) |
 
 The banner takes the site's own slab-serif font, so it reads as part of the page. The three level buttons carry custom labels: Reject All, Accept Some and Accept All.
-
-## Auricmedia
-
-Site: [auricmedia.net](https://www.auricmedia.net) · Banner: v1
-
-| Computer | Phone |
-|---|---|
-| ![Auricmedia home page on a computer. A near-black consent panel with a thin gold border and gold heading sits across the lower part of the page, with Private, Balanced and OK level buttons and a gold Save my preferences button.](showcase/img/auricmedia-net-desktop.webp) | ![Auricmedia home page on a phone. The same near-black and gold consent panel fills the lower part of the screen.](showcase/img/auricmedia-net-mobile.webp) |
-
-A dark panel with a gold border, gold heading and gold button, in the colours of the site's own theme. It is a full custom palette on a dark page.
 
 ## Virtù Solutions
 
