@@ -20,6 +20,7 @@ Do not write your own banner.
 | Have no MCP and want none | Add: `Do not use MCP. I will give you the AppID or the snippet from my dashboard.` |
 | Already installed, want a check | `Read https://manual.hu-manity.co/skills/verify-install/SKILL.md and check that the Cookie Compliance banner on this site holds trackers until the visitor chooses, where the region requires consent first. Report each check.` |
 | Want it to look like your site | `Read https://manual.hu-manity.co/skills/match-site-design/SKILL.md and match the Cookie Compliance banner to this site's colours.` |
+| Want it to look like your site, without connecting your account | `Read https://manual.hu-manity.co/skills/match-site-design/SKILL.md, section 3.1. Do not use MCP. Ask me what look I want, then give me one design block to paste into Configuration → Design → Import design, and any CSS for my site's stylesheet. I will tell you what I see and you adjust it.` |
 | Want region rules | `Read https://manual.hu-manity.co/skills/configure-regions/SKILL.md and set up region rules for this site. Ask me which regions apply.` |
 
 ## What happens after you paste

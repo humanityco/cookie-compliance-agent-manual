@@ -54,6 +54,17 @@ Do **not** add a `design` block to the snippet from `install.getSnippet`. It wou
 
 **In the dashboard,** Configuration → Design → **Match my site** does the same job for a person: light or dark, a brand colour, and an optional page background. It suggests colours that are easy to read, shows each pair, and Apply changes the draft only. **Undo match** puts the earlier colours back until the draft changes. Nothing is live until **Save**, then **Publish** in the review window. An assistant still uses the steps above. Not yet browser-verified: opening the dialog, Apply changing only the draft, Undo match, and Save then Publish, on a live site.
 
+### 3.1 Without a connection: paste the design, paste the CSS
+
+Connecting the AI app to the account (see [`connect.md`](../../connect.md)) is the smoothest route, because the agent applies the design itself. It is not required. If the person would rather not connect, the agent hands over two things and the person pastes them in:
+
+1. **A design block (JSON).** Without the MCP tools there is no `demo.suggestDesign`, so the agent measures instead: read the site's own colours (step 1), use 6-digit hex only, and check the contrast itself — 4.5:1 or better for the message, the heading and the button labels. Output one `design` object with the keys from step 2 (`primaryColor`, `btnTextColor`, `bannerColor`, `textColor`, `headingColor`, `btnBorderRadius`, `textSize`, `headingSize`, `fontFamily`) and tell the person where it goes: **Configuration → Design → Import design**, paste, **Apply**, check the preview, **Save**, then **Publish** in the review window. Import changes the draft only. It checks every value the way the page's own controls would, and refuses the whole paste if one value is wrong, so ask the agent to fix the named value and paste again. A setting locked on the person's plan is left as it is, and the result names it. **Copy design as JSON** on the same page gives the current design, which the agent can start from.
+2. **CSS for the site's own stylesheet.** For what no design key covers (section 4), the agent writes the rules and says where they go (4.2). Never in the install snippet.
+
+Design and CSS never touch consent: Import design takes look settings only, so blocking, categories, regions and consent signals stay as they are.
+
+When the agent cannot see the person's screen, it asks the person to look at the banner after each step and describe what is wrong. It then changes one thing and sends the block again.
+
 ## 4. Customise beyond design settings
 
 Anything a design key covers — colours, text sizes, button corners, the font — goes through step 3. For the rest, use CSS in the **site's own stylesheet**. The banner is part of the page (no iframe, no shadow root), so the site's CSS reaches it. Never put CSS or a `design` block in the install snippet.
