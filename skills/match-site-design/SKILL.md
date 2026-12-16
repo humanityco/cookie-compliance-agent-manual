@@ -52,6 +52,8 @@ Do **not** add a `design` block to the snippet from `install.getSnippet`. It wou
 
 `account.updateDesign` refuses any compliance-determinative field (blocking, consent categories, region settings, consent mode, GPC, expiry) — those go through the `configure-regions` skill instead; per-country settings are set by the owner in the dashboard.
 
+**In the dashboard,** Configuration → Design → **Match my site** does the same job for a person: light or dark, a brand colour, and an optional page background. It suggests colours that are easy to read, shows each pair, and Apply changes the draft only. **Undo match** puts the earlier colours back until the draft changes. Nothing is live until **Save**, then **Publish** in the review window. An assistant still uses the steps above. Not yet browser-verified: opening the dialog, Apply changing only the draft, Undo match, and Save then Publish, on a live site.
+
 ## 4. Customise beyond design settings
 
 Anything a design key covers — colours, text sizes, button corners, the font — goes through step 3. For the rest, use CSS in the **site's own stylesheet**. The banner is part of the page (no iframe, no shadow root), so the site's CSS reaches it. Never put CSS or a `design` block in the install snippet.
@@ -82,6 +84,8 @@ Set it like any other design key (`account.previewDesignChange`, then `account.u
 | Any other site | the site's main stylesheet, or a `<style>` in `<head>` |
 
 The banner adds its own stylesheet at the end of `<head>`, so a rule exactly as specific as the banner's loses from `<head>`. The rule in 4.3 is chosen to win from anywhere.
+
+On the New engine, when the banner background is dark enough that light text reads more clearly on it, the panel gets a thin light edge and a deeper shadow. A lighter background does not. A rule in the site's own stylesheet still wins over that edge. Not yet browser-verified.
 
 ### 4.3 Supported hooks — and how to make a rule win
 

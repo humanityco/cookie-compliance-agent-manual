@@ -44,6 +44,10 @@ To choose the category of any script, inline or external, add `class="hu-block"`
 
 `data-hu-category` on its own is enough to mark a script; `hu-block` on its own marks it as category 2. A script marked `data-hu-category="1"` is essential and runs straight away. `data-hu-category` takes a number or a name, on both banner engines: `1` or `essential` (Basic Operations), `2` or `functional` (Content Personalisation), `3` or `analytics` (Site Optimisation), `4` or `marketing` (Ad Personalisation). Names are not case-sensitive. Use only these numbers and names; any other value is treated as category 2. On the New banner, a script the page adds in code and marks this way is held even when no built-in pattern names its address, in a region whose rule requires consent first. Not yet browser-verified: the name form on a live page, and that added-in-code hold.
 
+### Statistics purpose (New engine)
+
+On the New engine, a Professional site with Geolocation on and country settings set to Manual can tick the United Kingdom under **Stats** (Configuration → Laws → Countries). For a visitor there, a script marked `data-hu-purpose="stats"` together with the analytics category may run before they choose, until they object. The notice is on screen. The banner shows **Statistics only** (standard and compact) and a Statistics row in Customize only when the purpose applies: the place is ticked, the visitor is there, and Opt-in does not win. If the United Kingdom is also Opt-in, Opt-in wins, the scripts wait, and that button is not offered. Managed, Classic, Geolocation off, and Free do not offer this. The WordPress plugin does not show the list. The owner chooses what to mark, and marks only tools that count how the site is used. Session-replay and recording tools stay in Analytics without the mark. If the install uses a prefix other than `hu`, use that prefix in both attributes. Not yet browser-verified. This is what the banner can do.
+
 ## Where it goes
 
 1. Keep the Cookie Compliance snippet as the first script in `<head>`.

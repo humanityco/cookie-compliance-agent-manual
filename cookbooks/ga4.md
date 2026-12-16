@@ -36,6 +36,8 @@ Firing GA4 through Google Tag Manager instead? Put the banner above the GTM cont
 
 The banner recognises the `googletagmanager.com` loader (`gtag/js` or `gtm.js`) and, with Google Consent Mode off, holds it under category **2 Content Personalisation**. In regions whose rule requires consent first, the tag waits until the visitor allows that category; it starts after Allow. A script placed above the banner snippet runs straight away.
 
+With Google Consent Mode off, a later choice that does not allow that category stops Google Analytics 4 on the same page, on both engines: no further hits, and it does not write `_ga_<ID>` back. Raising the choice clears the stop. On the New engine, a loader marked `data-hu-purpose="stats"` with the analytics category is not stopped while the statistics purpose is in force for that visitor (see [trackers](trackers.md#statistics-purpose-new-engine)). On Classic, a loader marked essential is not stopped. The stop itself was verified in a real browser on a live Classic site (2026-12-16). Raising the choice clearing the stop, the New-engine stop, the New-engine statistics exemption, and the Classic essential-mark exception are not yet browser-verified. With Consent Mode on, the gotcha below still applies.
+
 ## Confirm the result
 
 View the page source: the banner snippet comes first in `<head>`, the GA4 tag after it. Before choosing, in a region whose rule requires consent first, `_ga` and `_ga_<container-id>` are absent; the held script shows `type="javascript/blocked"` in the Elements panel. After Allow, those cookies appear. Browser checks: [plain-html](plain-html.md#confirm-the-result); full procedure: [verify-install](https://manual.hu-manity.co/skills/verify-install/SKILL.md).
