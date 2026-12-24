@@ -93,6 +93,7 @@
         <li><a href="/skills/configure-regions/" aria-current="page">configure-regions</a>
           <ul class="toc" aria-label="On this page">
             <li><a href="#gdpr-starter">GDPR starter</a></li>
+            <li><a href="#what-region-detection-changes">What region detection changes</a></li>
             <li><a href="#1-check-the-engine-first">1. Check the engine first</a></li>
             <li><a href="#2-declaring-applicable-regulations-classic-banner-only">2. Declaring applicable regulations (Classic banner only)</a></li>
             <li><a href="#3-per-region-behavior">3. Per-region behavior</a></li>
@@ -163,6 +164,9 @@
 <p>Global Privacy Control is a Professional setting, so it is part of the Pro starter above and not this one.</p>
 <p>Say, in the same question, that region detection and the Meta and Microsoft signals stay off on the Free plan, and that Global Privacy Control is a Professional feature. Do not change <code>regulations</code> or any consent-mode map. This does not make the site legally compliant.</p>
 <p>The preview is the write. If it reports a deletion or a warning the owner did not accept, stop and show it.</p>
+<h2 id="what-region-detection-changes">What region detection changes <a class="anchor" href="#what-region-detection-changes" aria-label="Link to this section">#</a></h2>
+<p>Region detection off: every visitor gets the same banner everywhere. The visitor&#39;s place and the company&#39;s country do not change that banner.</p>
+<p>Region detection on: the visitor&#39;s place picks the rule. For most laws the company&#39;s country counts too, so a company based in one of those places gives every visitor that law. US state rules follow the visitor. The company&#39;s US place stands in only while the visitor&#39;s place is unknown.</p>
 <h2 id="1-check-the-engine-first">1. Check the engine first <a class="anchor" href="#1-check-the-engine-first" aria-label="Link to this section">#</a></h2>
 <p>Find the engine from the status check in <a href="/skills/verify-install/"><code>verify-install</code></a> step 0 (<code>data.WidgetVersion</code>: <code>&quot;v2&quot;</code> is the New banner; anything else is Classic), or from the <code>engine</code> field of <code>account.explainRegion</code>. <code>account.getDesign</code> does not return it. A new app normally starts on the New banner.</p>
 <div class="table-wrap" role="region" aria-label="Table" tabindex="0">

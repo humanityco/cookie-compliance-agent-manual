@@ -33,6 +33,12 @@ Say, in the same question, that region detection and the Meta and Microsoft sign
 
 The preview is the write. If it reports a deletion or a warning the owner did not accept, stop and show it.
 
+## What region detection changes
+
+Region detection off: every visitor gets the same banner everywhere. The visitor's place and the company's country do not change that banner.
+
+Region detection on: the visitor's place picks the rule. For most laws the company's country counts too, so a company based in one of those places gives every visitor that law. US state rules follow the visitor. The company's US place stands in only while the visitor's place is unknown.
+
 ## 1. Check the engine first
 
 Find the engine from the status check in [`verify-install`](../verify-install/SKILL.md) step 0 (`data.WidgetVersion`: `"v2"` is the New banner; anything else is Classic), or from the `engine` field of `account.explainRegion`. `account.getDesign` does not return it. A new app normally starts on the New banner.
