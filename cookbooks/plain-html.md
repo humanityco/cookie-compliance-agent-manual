@@ -78,14 +78,14 @@ The banner holds recognised trackers that load after it until the visitor choose
 
 Use a **private window**, so no earlier consent is remembered. In the browser you should see the banner, and no tracking cookies before the visitor chooses in a region whose rule requires consent first.
 
-**Your location matters.** If region rules are switched on in the dashboard, the banner and the blocking follow the rule for the visitor's region. Some regions may be set to show no banner, or not to block. Test from a location covered by your strictest rule (for example the EU), or confirm region rules are off, before judging checks 1 and 3.
+**Your location matters.** If **A different rule for each place** is switched on in the dashboard, the banner and the blocking follow the rule for the visitor's region. Some regions may be set to show no banner, or not to block. Test from a location covered by your strictest rule (for example the EU), or confirm that switch is off, before judging checks 1 and 3.
 
 | # | Check | Pass |
 |---|---|---|
 | 1 | **Look at the page** | The banner appears on first visit. There is **no** "Hu-manity PREVIEW — not active consent management" badge (that badge means a demo snippet was installed instead of the real one). |
 | 2 | **View the page source** | The `huOptions` block and `hu-banner.min.js` are the first scripts in `<head>`, with no `async` or `defer`, and the page contains no `previewMode`, `forceShow` or `cnPreview` (preview-only keys). For a v2 app, the script `src` is `/v2/hu-banner.min.js`. |
 | 3 | **Before clicking anything** | The Application → Cookies panel shows no tracking cookies (for example `_ga`, `_gcl_au`, `_fbp`). |
-| 4 | **Allow everything** (choose the most permissive option; on a Classic banner, then click Save; the New banner has no Save button, each choice saves on click, and if the app has the Reloading setting on, the page reloads once after the choice) | Trackers start running straight away, with no reload needed: their cookies appear and data hits go out. After a reload the banner stays closed and a `hu-consent` cookie exists. |
+| 4 | **Allow everything** (choose the most permissive option; on a Classic banner, then click Save; the New banner has no Save button, each choice saves on click, and if the app has **Reload page after a choice** on, the page reloads once after the choice) | Trackers start running straight away, with no reload needed: their cookies appear and data hits go out. After a reload the banner stays closed and a `hu-consent` cookie exists. |
 | 5 | **Another page** | Repeat checks 1–3 on an inner page, in a fresh private window, not only the homepage. |
 
 Check 3 confirms the blocking. In the Elements panel, held tags show `type="javascript/blocked"`; the cookies are the clearest confirmation, because they show what actually ran.

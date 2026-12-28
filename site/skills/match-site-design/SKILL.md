@@ -61,7 +61,7 @@ Connecting the AI app to the account (see [`connect.md`](../../connect.md)) is t
 1. **A design block (JSON).** Without the MCP tools there is no `demo.suggestDesign`, so the agent measures instead: read the site's own colours (step 1), use 6-digit hex only, and check the contrast itself — 4.5:1 or better for the message, the heading and the button labels. Output one `design` object with the keys from step 2 (`primaryColor`, `btnTextColor`, `bannerColor`, `textColor`, `headingColor`, `btnBorderRadius`, `textSize`, `headingSize`, `fontFamily`) and tell the person where it goes: **Configuration → Design → Import design**, paste, **Apply**, check the preview, **Save**, then **Publish** in the review window. Import changes the draft only. It checks every value the way the page's own controls would, and refuses the whole paste if one value is wrong, so ask the agent to fix the named value and paste again. A setting locked on the person's plan is left as it is, and the result names it. **Copy design as JSON** on the same page gives the current design, which the agent can start from.
 2. **CSS for the site's own stylesheet.** For what no design key covers (section 4), the agent writes the rules and says where they go (4.2). Never in the install snippet.
 
-Design and CSS never touch consent: Import design takes look settings only, so blocking, categories, regions and consent signals stay as they are.
+Import design takes look settings only, so it leaves blocking, categories, regions and consent signals as they are. CSS can change what a visitor sees, so follow 4.7: never hide or weaken a consent choice.
 
 When the agent cannot see the person's screen, it asks the person to look at the banner after each step and describe what is wrong. It then changes one thing and sends the block again.
 
@@ -219,8 +219,8 @@ The colours above are an **example**, checked in a browser on both engines: with
 
 On the **New** engine:
 
-- With Button style Solid, the light tint on unsaved level choices follows the **saved** Primary Color, not the CSS. With Raised, they stay white. Both keep dark text, so they remain readable.
-- With Button Text Color set to Automatic, keep the `--hu-selectedTextColor` line. Without it, with Button style Solid or Raised, the saved level, Customize and the Accept button on a blocked video or map can show white text on a light brand colour.
+- With Button style Solid, the light tint on unsaved level choices follows the **saved** Brand color, not the CSS. With Raised, they stay white. Both keep dark text, so they remain readable.
+- With **Button text color** set to Automatic, keep the `--hu-selectedTextColor` line. Without it, with Button style Solid or Raised, the saved level, Customize and the Accept button on a blocked video or map can show white text on a light brand colour.
 - If you also set `--hu-buttonBackground`, set `--hu-buttonLabelColor` to a colour that reads on it.
 - The New engine draws the thin edge itself for a banner saved dark on the Design page. A banner made dark only by CSS needs the edge lines.
 
@@ -267,4 +267,4 @@ This is technical guidance on using the banner, not legal advice.
 
 `demo.suggestDesign`, `account.previewDesignChange` and `account.updateDesign` were called live on a real test site on 2026-09-29, confirming: the derived key set and contrast report shape above, that an unset field previews as `fromState: "not_set"` rather than a false before-value, and that `publish: false` saves a draft with `consentReIssued: false` and does not touch the live banner. Publishing a saved draft by re-running with `publish: true`, the colour-format refusal and the preview's contrast report came later and were not part of that test.
 
-The hooks in 4.3 are pinned by an automated test on each engine, so renaming one fails a test instead of breaking a site's CSS. On both engines a real-browser test places the CSS in `<head>`, where WordPress prints Additional CSS — the harder spot, because a rule there loses any tie that the same rule at the end of `<body>` would win — and confirms that `body #hu .hu-heading { color }`, a colour variable on the root, and the font line in 4.5 apply; on Classic it also confirms that filled buttons follow `--hu-btnColor`. The recipes in 4.6 were checked in a real browser against the New engine on 2026-10-13. `btnTextColor: "auto"` was checked in a real browser on the New engine's preview on 2026-11-16 (the stock teal button showed black text); applying it to a live app with `account.updateDesign` was not part of that check.
+On both engines, on a test page with the CSS in `<head>` (where WordPress prints Additional CSS), `body #hu .hu-heading { color }`, a colour variable on the root and the font line in 4.5 applied; on Classic, filled buttons also followed `--hu-btnColor`. The recipes in 4.6 were checked in a real browser against the New engine on 2026-10-13. `btnTextColor: "auto"` was checked in a real browser on the New engine's preview on 2026-11-16 (the stock teal button showed black text); applying it to a live app with `account.updateDesign` was not part of that check.

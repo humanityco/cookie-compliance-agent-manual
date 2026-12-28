@@ -228,7 +228,7 @@
 <p>The banner holds recognised trackers that load after it until the visitor chooses, in regions whose rule requires consent first. A script placed above the snippet runs straight away, and a script you mark <code>data-hu-category=&quot;1&quot;</code> is treated as essential. What runs before consent is your decision, so keep analytics and pixels below the snippet.</p>
 <h2 id="confirm-the-result">Confirm the result <a class="anchor" href="#confirm-the-result" aria-label="Link to this section">#</a></h2>
 <p>Use a <strong>private window</strong>, so no earlier consent is remembered. In the browser you should see the banner, and no tracking cookies before the visitor chooses in a region whose rule requires consent first.</p>
-<p><strong>Your location matters.</strong> If region rules are switched on in the dashboard, the banner and the blocking follow the rule for the visitor&#39;s region. Some regions may be set to show no banner, or not to block. Test from a location covered by your strictest rule (for example the EU), or confirm region rules are off, before judging checks 1 and 3.</p>
+<p><strong>Your location matters.</strong> If <strong>A different rule for each place</strong> is switched on in the dashboard, the banner and the blocking follow the rule for the visitor&#39;s region. Some regions may be set to show no banner, or not to block. Test from a location covered by your strictest rule (for example the EU), or confirm that switch is off, before judging checks 1 and 3.</p>
 <div class="table-wrap" role="region" aria-label="Table" tabindex="0">
 <table>
 <thead>
@@ -255,7 +255,7 @@
 </tr>
 <tr>
 <td>4</td>
-<td><strong>Allow everything</strong> (choose the most permissive option; on a Classic banner, then click Save; the New banner has no Save button, each choice saves on click, and if the app has the Reloading setting on, the page reloads once after the choice)</td>
+<td><strong>Allow everything</strong> (choose the most permissive option; on a Classic banner, then click Save; the New banner has no Save button, each choice saves on click, and if the app has <strong>Reload page after a choice</strong> on, the page reloads once after the choice)</td>
 <td>Trackers start running straight away, with no reload needed: their cookies appear and data hits go out. After a reload the banner stays closed and a <code>hu-consent</code> cookie exists.</td>
 </tr>
 <tr>
