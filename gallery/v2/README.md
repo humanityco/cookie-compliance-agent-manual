@@ -2,7 +2,7 @@
 
 # v2 banner design gallery
 
-Sixteen example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1.
+Seventeen example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1. Colours set by an example’s own CSS are not part of that check.
 
 These designs are for the v2 banner. For the v1 banner, see the [v1 banner design gallery](../README.md). For the banner on live sites, see [Real sites using the banner](../../showcase.md).
 
@@ -389,6 +389,78 @@ Compact style as a white card floating at the bottom, with two choices and amber
     "fontFamily": "system"
   }
 }
+```
+
+## Two-colour compact bar
+
+![v2 consent banner in the compact style as a white bar with a red top line across the bottom of a pale page: a navy heading with the message under it on the left, including a bold Cookie Policy link, then a solid red Accept all button, a solid navy Reject all button, an underlined Customize link and a close icon. The page and the banner both use a sans-serif font.](img/two-colour-compact-bar.png)
+
+Compact style as a white bar across the bottom with a red top line, a solid red Accept all and a solid navy Reject all, with two choices. It needs the wording and CSS shown with it as well as the design. Font: set to the sans-serif font, matching the site.
+
+```json
+{
+  "config": {
+    "bannerStyle": "compact"
+  },
+  "design": {
+    "position": "bottom",
+    "displayType": "fixed",
+    "bannerOpacity": 1,
+    "primaryColor": "#d32f2f",
+    "btnTextColor": "#ffffff",
+    "bannerColor": "#ffffff",
+    "borderColor": "#163d7a",
+    "textColor": "#4b5f78",
+    "headingColor": "#163d7a",
+    "btnBorderRadius": "9px",
+    "textSize": "13px",
+    "headingSize": "15px",
+    "buttonStyle": "solid",
+    "fontFamily": "sans-serif"
+  }
+}
+```
+
+To copy this look, import the design, set Choices on the banner to 2 choices under Configuration → Behavior, then enter this wording under Configuration → Content (the policy link label and address are under Configuration → Behavior). In the dashboard, levelNameText_1 is the Private level name and levelNameText_3 the Personalized level name. Change the words to say what your site does, then click Save, then Publish.
+
+```json
+{
+  "headingText": "Your privacy matters to us",
+  "bodyText": "We and our partners use cookies to run this website, measure visits and show relevant ads. You can accept or reject non-essential cookies.",
+  "levelNameText_1": "Reject all",
+  "levelNameText_3": "Accept all",
+  "privacyBtnText": "Cookie Policy"
+}
+```
+
+Add this CSS to your site’s own stylesheet, never the install snippet. It takes its colours from your design, so change them on the Design page and check that the button text stays readable on both your primary and heading colours. Many of its class names are not supported hooks and may change with a banner update, so check after updates.
+
+```css
+/* The colours come from your design: primaryColor is the red, headingColor the navy */
+/* Red line on top, content lined up with the page */
+body #hu .hu-panel { border-top: 3px solid var(--hu-primaryColor); }
+/* Wide screens: title above the text, buttons on the right */
+@media (min-width: 1200px) {
+  body:not(.hu-expanded) #hu.hu-style-compact .hu-panel { display: grid; grid-template-columns: 1fr auto auto; align-content: center; column-gap: 32px; row-gap: 2px; padding-inline: max(35px, calc((100% - 1210px) / 2)); }
+  body:not(.hu-expanded) #hu.hu-style-compact .hu-heading { grid-column: 1; margin: 0; }
+  body:not(.hu-expanded) #hu.hu-style-compact .hu-body, body:not(.hu-expanded) #hu.hu-style-compact .hu-gpc-conflict { grid-column: 1; }
+  body:not(.hu-expanded) #hu.hu-style-compact .hu-choices { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  body:not(.hu-expanded) #hu.hu-style-compact .hu-tools { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+}
+/* Accept all first: solid red. Reject all: solid navy. */
+body #hu .hu-levels .hu-level-3 { order: -1; background: var(--hu-primaryColor); border-color: var(--hu-primaryColor); }
+body #hu .hu-levels .hu-level-1 { background: var(--hu-headingColor); border-color: var(--hu-headingColor); }
+body #hu .hu-levels .hu-level-1 > .hu-level-name, body #hu .hu-levels .hu-level-3 > .hu-level-name { color: var(--hu-btnTextColor); }
+body #hu .hu-levels .hu-level-1 > .hu-level-name::before, body #hu .hu-levels .hu-level-3 > .hu-level-name::before { display: none; }
+/* The saved choice keeps its colour and gets a white inner ring; the keyboard focus ring stays */
+body #hu .hu-levels .hu-level.hu-level-selected { box-shadow: inset 0 0 0 3px var(--hu-btnTextColor); }
+body #hu .hu-levels .hu-level-1.hu-level-selected { background: var(--hu-headingColor); border-color: var(--hu-headingColor); }
+/* Customize and the policy link as bold navy text links */
+#hu { --hu-buttonBackground: transparent; --hu-buttonBorderColor: transparent; --hu-buttonLabelColor: var(--hu-headingColor); }
+body #hu .hu-customize-toggle { text-decoration: underline; }
+body #hu .hu-link { color: var(--hu-headingColor); font-weight: 700; }
+/* The download icon only appears once there is a record to download */
+body #hu .hu-download:disabled { display: none; }
 ```
 
 ## New app default on a phone

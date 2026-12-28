@@ -63,6 +63,8 @@ const ENUMS = {
 };
 // v2 only: the one config key an example may set. It is a config key, not a design key.
 const BANNER_STYLES = ['standard', 'compact'];
+// v2 only: the banner wording an example may replace.
+const TEXT_KEYS = new Set(['headingText', 'bodyText', 'levelNameText_1', 'levelNameText_3', 'privacyBtnText']);
 // v2 only, render-only: how many levels the first layer offers (sent as config.consentChoices).
 // Not in the copyable JSON, because Import design takes only bannerStyle from config.
 const CHOICES = [2, 3];
@@ -192,6 +194,10 @@ function validate({ needImages }) {
     if ('viewport' in ex && ex.viewport !== 'phone') errors.push(`${where}: viewport must be "phone" (or left out for desktop)`);
     // bannerStyle exists only in v2; v1 would ignore it, so a v1 example carrying it would mislead.
     if (ex.engine === 'v1' && 'config' in ex) errors.push(`${where}: config is v2 only (v1 has no bannerStyle)`);
+    // Wording and CSS are what Import design does not carry. They are published with the example.
+    if (ex.engine === 'v1' && ('text' in ex || 'css' in ex)) errors.push(`${where}: text and css are v2 only`);
+    if ('css' in ex && !(Array.isArray(ex.css) && ex.css.every((line) => typeof line === 'string'))) errors.push(`${where}: css must be a list of lines`);
+    if ('text' in ex && !(ex.text?.constructor === Object && Object.entries(ex.text).every(([k, v]) => TEXT_KEYS.has(k) && typeof v === 'string' && v.trim()))) errors.push(`${where}: text must map ${[...TEXT_KEYS].join(', ')} to non-empty strings`);
     if (ex.engine === 'v2') {
       const c = ex.config ?? {};
       for (const k of Object.keys(c)) {
@@ -289,7 +295,7 @@ const TEXT = {
   },
   v2: {
     title: 'v2 banner design gallery',
-    intro: (n) => `${count(n)} example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1.`,
+    intro: (n) => `${count(n)} example designs for the v2 Cookie Compliance banner, in both of its styles, standard and compact. Each one is a screenshot of the real v2 widget showing that design. The build checks every colour pair a visitor reads on the v2 banner's first layer at WCAG AA (4.5:1), and the level pill borders at 3:1. Colours set by an example’s own CSS are not part of that check.`,
     desc: (n) => `${count(n)} example designs for the v2 Cookie Compliance consent banner, in standard and compact styles, each with a screenshot and the exact design and config JSON, with every first-layer colour pair checked against WCAG AA.`,
     sibling: { lead: 'These designs are for the v2 banner.', text: 'For the v1 banner, see the', name: 'v1 banner design gallery', md: '../README.md', html: '../', footer: 'v1 banner designs:', showcase: '../../showcase.md' },
     // Shown above the designs; the sections in "after" explain v2 below them.
@@ -359,9 +365,19 @@ function readme(engine) {
   for (const ex of examples) {
     out.push(`## ${ex.title}`, '', `![${ex.alt}](img/${ex.id}.png)`, '', ex.caption, '',
       '```json', exampleJson(ex), '```', '');
+    for (const [lead, lang, code] of extras(ex)) out.push(lead, '', '```' + lang, code, '```', '');
   }
   for (const [heading, lines] of t.after) out.push(`## ${heading}`, '', ...lines, '');
   return out.join('\n');
+}
+
+// What an example needs besides its design: [lead sentence, code language, code].
+function extras(ex) {
+  const out = [];
+  const two = ex.choices === 2 ? ' set Choices on the banner to 2 choices under Configuration → Behavior,' : '';
+  if (ex.text) out.push([`To copy this look, import the design,${two} then enter this wording under Configuration → Content (the policy link label and address are under Configuration → Behavior). In the dashboard, levelNameText_1 is the Private level name and levelNameText_3 the Personalized level name. Change the words to say what your site does, then click Save, then Publish.`, 'json', JSON.stringify(ex.text, null, 2)]);
+  if (ex.css) out.push(['Add this CSS to your site’s own stylesheet, never the install snippet. It takes its colours from your design, so change them on the Design page and check that the button text stays readable on both your primary and heading colours. Many of its class names are not supported hooks and may change with a banner update, so check after updates.', 'css', ex.css.join('\n')]);
+  return out;
 }
 
 // ---------- index.html ----------
@@ -438,6 +454,13 @@ function html(engine) {
       `        <summary>${engine === 'v1' ? 'Design JSON' : 'Design and config JSON'}</summary>`,
       `        <pre><code>${esc(exampleJson(ex))}</code></pre>`,
       '      </details>',
+      ...extras(ex).flatMap(([lead, lang, code]) => [
+        '      <details>',
+        `        <summary>${lang === 'css' ? 'CSS' : 'Wording'}</summary>`,
+        `        <p>${esc(lead)}</p>`,
+        `        <pre><code>${esc(code)}</code></pre>`,
+        '      </details>',
+      ]),
       '    </div>',
     ].join('\n');
   };
@@ -607,8 +630,8 @@ const v2Config = (ex) => ({
     DefaultLanguage: 'en',
     BannerConfigJSON: { ...ex.config, consentChoices: ex.choices ?? 3 }, // public-ok: field name in the public widget's config response
     UserDesignJSON: { ...ex.design }, // public-ok: field name in the public widget's config response
-    // The widget's built-in English copy, plus a placeholder privacy policy so the link pair is on screen.
-    DefaultUserTextJSON: { privacyPolicyUrl: 'https://example.com/privacy' },
+    // The widget's built-in English copy (or the example's own), plus a placeholder privacy policy so the link pair is on screen.
+    DefaultUserTextJSON: { privacyPolicyUrl: 'https://example.com/privacy', ...ex.text },
     LanguageUserTextJSON: {},
   },
 });
@@ -650,7 +673,7 @@ function mockPage(ex) {
     .body { padding: 0 20px; }
   }
 </style>
-</head>
+${ex.css ? `<style>\n${ex.css.join('\n')}\n</style>\n` : ''}</head>
 <body>
 <header><span class="mark">Example Store</span><nav><a href="#">Shop</a><a href="#">Journal</a><a href="#">About</a><a href="#">Contact</a></nav></header>
 <section class="hero"><h1>Simple things, made well.</h1><p>${para}</p><span class="cta">Browse the collection</span></section>
@@ -705,7 +728,7 @@ async function render(ids) {
         // The banner's root container is #hu; wait inside it, not on the document.
         const banner = page.locator('#hu');
         await banner.waitFor({ state: 'visible', timeout: 20000 });
-        await banner.locator('button').first().waitFor({ state: 'visible', timeout: 10000 });
+        await banner.locator('button:visible').first().waitFor({ state: 'visible', timeout: 10000 });
         // Let the entrance animation finish: its length plus a margin, at least 1s.
         const speedMs = parseFloat(ex.design.animationSpeed ?? WIDGET_ANIMATION_SPEED) * 1000;
         await page.waitForTimeout(Math.max(1000, speedMs + 500));
