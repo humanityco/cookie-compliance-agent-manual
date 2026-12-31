@@ -148,7 +148,7 @@ Use this only when your app has no sign-in button for the server. A token is a l
 
 Only an Admin or Super Admin on the account can create a token. A Master Admin sign-in cannot.
 
-Tokens expire. When yours does, the AI can no longer reach your account: create a new token the same way and replace the old one. You can revoke a token at any time from the same list (**Revoke Token**).
+Tokens expire, and changing your password ends them. When that happens, the AI can no longer reach your account: create a new token the same way and replace the old one. You can revoke a token at any time from the same list (**Revoke Token**).
 
 ## Check it worked
 
@@ -163,7 +163,7 @@ It should list your sites.
 - **It says it is connected but cannot see your sites:** there are two causes.
   - You added the try-it-out address. Remove the server and add `https://mcp.cookie-compliance.co/mcp/account` instead.
   - You use an API token and it has expired or was revoked. Create a new token and replace the old one.
-- **It asks you to sign in again:** this can happen from time to time. It is one click in the browser page that opens.
+- **It asks you to sign in again:** this happens after you change your password, and can happen from time to time. It is one click in the browser page that opens.
 
 ## What to ask next
 
